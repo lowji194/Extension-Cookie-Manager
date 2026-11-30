@@ -69,6 +69,61 @@ If reporting a bug, provide the browser version, extension version, steps to rep
 
 Cookie access depends on the browser's permission model, cookie partitioning and website behavior. Restoring cookies cannot guarantee that an expired or revoked session will work.
 
+## Detailed feature reference
+
+### Live cookie view
+
+The live list displays cookie attributes including Secure, HttpOnly and SameSite. Search by name, value or domain; edit or remove individual entries where browser permissions allow. Clearing session cookies can sign you out. The original interface also provides a header-copy control for authorized debugging; copied cookie values can grant account access and must be treated as credentials.
+
+### Saved snapshots and encrypted backups
+
+Snapshots are organized by website and can be named or updated. The backup workspace supports password-protected AES-256 backup files, restoring selected local data and reviewing the backup summary before restoration. Test recovery with synthetic cookies in a separate browser profile. Keep the passphrase and backup private.
+
+### Language and appearance
+
+The English/Vietnamese switch updates labels, notifications and supporting text. English is the initial language; existing user preferences are respected. The compact light popup is designed around the original 430px layout.
+
+## Full package layout
+
+```text
+Extension-Cookie-Manager/
+├── _locales/
+│   ├── en/messages.json
+│   └── vi/messages.json
+├── assets/                  # Local styles and bundled libraries
+├── icons/
+│   ├── logo-16.png
+│   ├── logo-32.png
+│   ├── logo-48.png
+│   └── logo-128.png
+├── background.js            # Service worker
+├── manifest.json            # Manifest V3 permissions
+├── popup.html               # Popup markup
+├── popup.js                 # UI, snapshot and backup logic
+├── cookie-manager-autosave.zip
+└── screenshot-1280x800.png
+```
+
+## Installation alternatives
+
+### Source checkout
+
+```bash
+git clone https://github.com/lowji194/Extension-Cookie-Manager.git
+```
+
+In Chrome, Edge or Brave, enable Developer mode on the extension management page and select the checkout root containing manifest.json. Pin the toolbar icon.
+
+### Packaged version
+
+Download the included archive, extract it to a permanent directory and select the extracted manifest directory using Load unpacked. A packaged ZIP is not proof of Chrome Web Store approval. Check its version and contents before installation.
+
 ## License
 
 [MIT](LICENSE). Maintained by [lowji194](https://github.com/lowji194).
+
+## Support the project
+
+If this project is useful, consider starring the repository, reporting issues or supporting ongoing development.
+
+<p align="center"><a href="https://theloi.io.vn"><img src="https://raw.githubusercontent.com/lowji194/lowji194/main/assets/donate-qr.svg" alt="Support the maintainer" width="240"></a></p>
