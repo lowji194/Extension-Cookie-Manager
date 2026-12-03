@@ -20,7 +20,7 @@
 ---
 
 <p align="center">
-  <img src="screenshot-1280x800.png" alt="Cookie Manager Preview" width="850" />
+  <img src="docs/screenshots/cover.png" alt="Giao diện Cookie Manager với dữ liệu mẫu" width="850" />
 </p>
 
 ---

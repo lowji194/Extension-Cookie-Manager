@@ -9,7 +9,9 @@ A local-first Chromium extension for inspecting and managing cookies on sites yo
 
 [Tiếng Việt](README-VI.md) · [Issues](https://github.com/lowji194/Extension-Cookie-Manager/issues)
 
-![Cookie Manager interface](screenshot-1280x800.png)
+![Cookie Manager interface with demo data](docs/screenshots/cover.png)
+
+[Saved snapshots](docs/screenshots/saved.png) · [Current site](docs/screenshots/live.png) · [Local backup](docs/screenshots/backup.png)
 
 ## Features
 
