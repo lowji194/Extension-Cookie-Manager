@@ -659,10 +659,6 @@ input:focus-visible,
   border-left-color: var(--info-dot);
 }
 
-.scard.legacy-sync {
-  border-left-color: var(--scheduled-dot);
-}
-
 .scard.active-snap {
   border-color: var(--warn-border);
   border-left-color: var(--warn-dot);
@@ -685,7 +681,6 @@ input:focus-visible,
 
 .status-dot.green { background: var(--success-dot); }
 .status-dot.blue { background: var(--info-dot); }
-.status-dot.purple { background: var(--scheduled-dot); }
 .status-dot.amber { background: var(--warn-dot); }
 
 .scard-name {
@@ -721,12 +716,6 @@ input:focus-visible,
   background: var(--info-soft);
   color: var(--info);
   border-color: var(--info-border);
-}
-
-.tag-legacy {
-  background: var(--scheduled-soft);
-  color: var(--scheduled);
-  border-color: var(--scheduled-border);
 }
 
 .scard-info {
@@ -1157,6 +1146,24 @@ input:focus-visible,
   background: linear-gradient(90deg, #f97316, #ea580c);
   border-radius: 999px;
   transition: width 0.25s;
+}
+
+.storage-quota-note {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--neutral-soft);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.storage-quota-note.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-border);
+  color: var(--warn);
+  font-weight: 600;
 }
 
 /* ── Empty & Loading States ── */

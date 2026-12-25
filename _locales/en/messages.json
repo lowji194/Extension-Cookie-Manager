@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "Cookie Manager",
-    "description": "Extension display name on Chrome Web Store and browser extensions page"
+    "message": "Cookie Manager - Local Session & Backup",
+    "description": "Extension display name on Chrome Web Store, Edge Add-ons, and Firefox AMO"
   },
   "extDesc": {
-    "message": "Save, switch, import/export, and back up site cookies locally with AES-256 encryption. 100% offline, no cloud.",
-    "description": "Short extension description for Chrome Web Store"
+    "message": "Save, switch, inspect, import/export, and back up site cookies locally with AES-256-GCM encryption. 100% offline, no cloud.",
+    "description": "Short extension description for browser stores (max 132 chars)"
   }
 }

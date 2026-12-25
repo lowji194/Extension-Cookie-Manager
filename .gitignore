@@ -1,5 +1,7 @@
 .codex-backup-20261023-restore-fidelity/
+dist/
 *.bak
 *.tmp
 .DS_Store
 Thumbs.db
+__pycache__/

@@ -36,7 +36,6 @@ const I18N = {
     showAllSites: 'Show all websites',
     currentSitePill: '● Current site',
     tagActive: 'Active',
-    tagLegacy: 'Legacy sync',
     tagImport: 'Import',
     cookiesCount: n => `${n} ${n === 1 ? 'cookie' : 'cookies'}`,
     btnRestore: 'Restore',
@@ -126,31 +125,35 @@ const I18N = {
     statSnaps: 'Saved snapshots',
     exportSectionTitle: 'Export backup file (.bak)',
     bakNameLabel: 'File name (optional)',
-    bakNamePlaceholder: 'e.g. cookie-backup-2026-11-25',
-    bakPwLabelHtml: 'AES-256 encryption password <span class="field-opt">(leave empty for plain)</span>',
+    bakNamePlaceholder: 'e.g. cookie-backup-2026-01-15',
+    bakPwLabelHtml: 'AES-256-GCM encryption password <span class="field-opt">(leave empty for plain)</span>',
     bakPwPlaceholder: 'Optional password to protect backup...',
     bakPwToggleTitle: 'Show/hide password',
     btnExportBak: 'Download backup file (.bak)',
     restoreSectionTitle: 'Restore from file (.bak)',
     dropBakHtml: 'Drop a <strong>.bak</strong> file here or <strong>click to browse</strong>',
-    dropBakSub: 'Supports both AES-256 encrypted and unencrypted backups',
+    dropBakSub: 'Supports AES-256-GCM encrypted and unencrypted backups',
 
     collectErrTitle: 'Failed to collect data',
     emptyBackupWarnTitle: 'Nothing to back up',
     emptyBackupWarnDesc: 'No browser cookies or saved snapshots found.',
     exportedBakTitle: fname => `Exported ${fname}`,
-    exportedBakDesc: (c, s, enc) => `${c} cookies · ${s} snapshots${enc ? ' (AES-256 encrypted)' : ''}`,
+    exportedBakDesc: (c, s, enc) => `${c} cookies · ${s} snapshots${enc ? ' (AES-256-GCM encrypted)' : ''}`,
     notJsonDesc: 'File content is not valid JSON.',
     wrongMagicTitle: 'Invalid backup format',
     wrongMagicDesc: 'This file is not a valid Cookie Manager backup.',
+    legacyBakTitle: 'Legacy backup format',
+    legacyBakDesc: 'This encrypted backup uses an older format (v2). Please re-export a new backup in v7.6 for AES-256-GCM encryption.',
     decryptTitle: 'Decrypt backup file',
-    decryptSub: 'This backup is protected with AES-256 encryption',
+    decryptSub: 'This backup is protected with AES-256-GCM encryption',
     decryptLabel: 'Decryption password',
     decryptPlaceholder: 'Enter password...',
     decryptValidate: 'Please enter the password to decrypt',
     decryptBtn: 'Decrypt',
     wrongPwTitle: 'Wrong password',
-    wrongPwDesc: 'Could not decrypt this backup file.',
+    wrongPwDesc: 'Could not decrypt this backup file or the file was modified.',
+    storageUsageText: (mb, pct) => `Local storage used: ${mb} MB (${pct}% of quota)`,
+    storageWarnText: (mb, pct) => `Local storage almost full: ${mb} MB (${pct}%). Export a backup and remove old snapshots.`,
     restoreConfirmTitle: 'Confirm restore',
     restoreConfirmSub: 'Data will be written to your browser',
     restoreDateLabel: 'Backup date',
@@ -199,7 +202,6 @@ const I18N = {
     showAllSites: 'Hiển thị tất cả trang',
     currentSitePill: '● Trang hiện tại',
     tagActive: 'Đang dùng',
-    tagLegacy: 'Đồng bộ cũ',
     tagImport: 'Import',
     cookiesCount: n => `${n} cookies`,
     btnRestore: 'Khôi phục',
@@ -289,31 +291,35 @@ const I18N = {
     statSnaps: 'Snapshots đã lưu',
     exportSectionTitle: 'Xuất file sao lưu (.bak)',
     bakNameLabel: 'Tên file (tuỳ chọn)',
-    bakNamePlaceholder: 'vd: cookie-backup-2026-11-25',
-    bakPwLabelHtml: 'Mật khẩu mã hoá AES-256 <span class="field-opt">(để trống nếu không mã hoá)</span>',
+    bakNamePlaceholder: 'vd: cookie-backup-2026-01-15',
+    bakPwLabelHtml: 'Mật khẩu mã hoá AES-256-GCM <span class="field-opt">(để trống nếu không mã hoá)</span>',
     bakPwPlaceholder: 'Nhập mật khẩu bảo vệ file backup...',
     bakPwToggleTitle: 'Hiện/ẩn mật khẩu',
     btnExportBak: 'Tải xuống file sao lưu (.bak)',
     restoreSectionTitle: 'Khôi phục từ file (.bak)',
     dropBakHtml: 'Kéo thả file <strong>.bak</strong> vào đây hoặc <strong>nhấn để chọn</strong>',
-    dropBakSub: 'Tự động nhận diện file mã hoá AES-256 hoặc file thường',
+    dropBakSub: 'Tự động nhận diện file mã hoá AES-256-GCM hoặc file thường',
 
     collectErrTitle: 'Lỗi thu thập dữ liệu',
     emptyBackupWarnTitle: 'Không có dữ liệu',
     emptyBackupWarnDesc: 'Trình duyệt chưa có cookie hoặc snapshot nào để sao lưu.',
     exportedBakTitle: fname => `Đã xuất ${fname}`,
-    exportedBakDesc: (c, s, enc) => `${c} cookies · ${s} snapshots${enc ? ' (đã mã hoá AES-256)' : ''}`,
+    exportedBakDesc: (c, s, enc) => `${c} cookies · ${s} snapshots${enc ? ' (đã mã hoá AES-256-GCM)' : ''}`,
     notJsonDesc: 'Nội dung file không phải JSON hợp lệ.',
     wrongMagicTitle: 'Sai định dạng',
     wrongMagicDesc: 'File này không phải bản sao lưu hợp lệ từ Cookie Manager.',
+    legacyBakTitle: 'Định dạng sao lưu cũ',
+    legacyBakDesc: 'File mã hoá này dùng định dạng cũ (v2). Vui lòng xuất lại bản sao lưu mới trên v7.6 để dùng mã hoá AES-256-GCM.',
     decryptTitle: 'Giải mã file sao lưu',
-    decryptSub: 'File này được bảo vệ bằng AES-256',
+    decryptSub: 'File này được bảo vệ bằng AES-256-GCM',
     decryptLabel: 'Mật khẩu giải mã',
     decryptPlaceholder: 'Nhập mật khẩu...',
     decryptValidate: 'Vui lòng nhập mật khẩu để giải mã',
     decryptBtn: 'Giải mã',
     wrongPwTitle: 'Sai mật khẩu',
-    wrongPwDesc: 'Không thể giải mã file sao lưu này.',
+    wrongPwDesc: 'Không thể giải mã file sao lưu này hoặc file đã bị chỉnh sửa.',
+    storageUsageText: (mb, pct) => `Dung lượng cục bộ đã dùng: ${mb} MB (${pct}% giới hạn)`,
+    storageWarnText: (mb, pct) => `Dung lượng cục bộ sắp đầy: ${mb} MB (${pct}%). Hãy sao lưu và xoá snapshot cũ.`,
     restoreConfirmTitle: 'Xác nhận khôi phục',
     restoreConfirmSub: 'Dữ liệu sẽ được ghi vào trình duyệt',
     restoreDateLabel: 'Ngày sao lưu',
@@ -359,6 +365,16 @@ const esc = s => String(s ?? '')
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&#39;');
 
+function setSafeHtml(el, html) {
+  if (!el) return;
+  const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  el.replaceChildren(...doc.body.childNodes);
+}
+
+function clearEl(el) {
+  if (el) el.replaceChildren();
+}
+
 function sendBg(payload) {
   return new Promise(resolve => {
     try {
@@ -378,6 +394,25 @@ function sendBg(payload) {
 function cookieSiteKey(origin) {
   try { return new URL(origin).hostname.toLowerCase().replace(/^www\./, ''); }
   catch { return String(origin || '').toLowerCase().replace(/^www\./, ''); }
+}
+
+function isValidHttpOrigin(origin) {
+  if (typeof origin !== 'string' || !origin) return false;
+  try {
+    const u = new URL(origin);
+    return (u.protocol === 'http:' || u.protocol === 'https:') && u.origin === origin;
+  } catch {
+    return false;
+  }
+}
+
+function sanitizeCookiesArray(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(c =>
+    c && typeof c === 'object'
+    && typeof c.name === 'string' && c.name.length > 0
+    && typeof c.domain === 'string' && c.domain.trim().length > 0
+  );
 }
 
 function siteMonogramStyle(hostname) {
@@ -421,7 +456,7 @@ function makeBtn(html, cls, fn, titleText = '') {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = cls;
-  b.innerHTML = html;
+  setSafeHtml(b, html);
   if (titleText) {
     b.title = titleText;
     b.setAttribute('aria-label', titleText);
@@ -454,7 +489,7 @@ function applyStaticI18n() {
   $('wrap-filter-toggle').title = t('onlyCurrentSiteTitle');
   $('btn-reload-saved').title = t('btnReloadTitle');
   $('btn-reload-saved').setAttribute('aria-label', t('btnReloadTitle'));
-  $('lbl-drop-json').innerHTML = t('dropJsonHtml');
+  setSafeHtml($('lbl-drop-json'), t('dropJsonHtml'));
   $('lbl-saved-loading').textContent = t('loadingList');
 
   $('live-search').placeholder = t('liveSearchPlaceholder');
@@ -472,13 +507,13 @@ function applyStaticI18n() {
   $('lbl-export-title').textContent = t('exportSectionTitle');
   $('lbl-bak-name').textContent = t('bakNameLabel');
   $('bak-backup-name').placeholder = t('bakNamePlaceholder');
-  $('lbl-bak-pw').innerHTML = t('bakPwLabelHtml');
+  setSafeHtml($('lbl-bak-pw'), t('bakPwLabelHtml'));
   $('bak-export-password').placeholder = t('bakPwPlaceholder');
   $('btn-toggle-bak-pw').title = t('bakPwToggleTitle');
   $('btn-toggle-bak-pw').setAttribute('aria-label', t('bakPwToggleTitle'));
   $('lbl-btn-export-bak').textContent = t('btnExportBak');
   $('lbl-restore-title').textContent = t('restoreSectionTitle');
-  $('lbl-drop-bak').innerHTML = t('dropBakHtml');
+  setSafeHtml($('lbl-drop-bak'), t('dropBakHtml'));
   $('lbl-drop-bak-sub').textContent = t('dropBakSub');
 
   $('lbl-footer-prefix').textContent = t('footerPrefix');
@@ -493,7 +528,7 @@ function renderHeaderSub() {
     return;
   }
   if (activeTab.success && activeTab.isSupportedSite) {
-    $('hdr-sub').innerHTML = `<span class="pulse-dot" aria-hidden="true"></span><span>${esc(activeTab.hostname)}</span>`;
+    setSafeHtml($('hdr-sub'), `<span class="pulse-dot" aria-hidden="true"></span><span>${esc(activeTab.hostname)}</span>`);
     show($('hdr-badge'));
   } else if (activeTab.success) {
     $('hdr-sub').textContent = t('systemSite', activeTab.hostname);
@@ -545,12 +580,12 @@ function showToast(type, title, text) {
   const c = $('toast-container');
   const tItem = document.createElement('div');
   tItem.className = 'toast-item' + (clsMap[type] || '');
-  tItem.innerHTML = `
+  setSafeHtml(tItem, `
     <span class="toast-icon" aria-hidden="true">${iconMap[type] || ICONS.info}</span>
     <div class="toast-body">
       <span class="toast-title">${esc(title)}</span>
       ${text ? `<span class="toast-text">${esc(text)}</span>` : ''}
-    </div>`;
+    </div>`);
   const delay = type === 'error' ? 4200 : 2900;
   c.appendChild(tItem);
   setTimeout(() => tItem.remove(), delay);
@@ -587,7 +622,7 @@ function openAppDialog({
     const okBtn = $('dlg-ok');
 
     icoEl.className = 'modal-ico' + (tone === 'danger' ? ' danger' : tone === 'warn' ? ' warn' : tone === 'accent' ? ' accent' : '');
-    icoEl.innerHTML = icon;
+    setSafeHtml(icoEl, icon);
 
     titleEl.textContent = title;
     if (subtitle) {
@@ -716,7 +751,14 @@ document.querySelectorAll('.tab').forEach(tabEl => {
 (async function initPopup() {
   const stored = await chrome.storage.local.get(['onlyCurrentSite', 'uiLang']);
   onlyCurrentSite = !!(stored && stored.onlyCurrentSite);
-  currentLang = stored && stored.uiLang === 'vi' ? 'vi' : 'en';
+  if (stored && (stored.uiLang === 'vi' || stored.uiLang === 'en')) {
+    currentLang = stored.uiLang;
+  } else {
+    const uiLocale = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getUILanguage)
+      ? String(chrome.i18n.getUILanguage() || '')
+      : '';
+    currentLang = uiLocale.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+  }
 
   const toggle = $('toggle-current-site');
   if (toggle) toggle.checked = onlyCurrentSite;
@@ -750,11 +792,11 @@ async function refreshLiveCountBadge() {
 // ═══════════════════════════════════════════════════════════════════════════════
 function renderSavedEmpty(message, showResetBtn = false) {
   const emptyEl = $('saved-empty');
-  emptyEl.innerHTML = `
+  setSafeHtml(emptyEl, `
     <div class="empty-ico" aria-hidden="true">${ICONS.package}</div>
     <div class="empty-txt">${message}</div>
     ${showResetBtn ? `<div class="empty-action"><button type="button" class="btn btn-neutral btn-sm" id="btn-show-all-sites">${esc(t('showAllSites'))}</button></div>` : ''}
-  `;
+  `);
   show(emptyEl);
 
   const resetBtn = $('btn-show-all-sites');
@@ -770,7 +812,7 @@ function renderSavedEmpty(message, showResetBtn = false) {
 }
 
 async function loadSaved() {
-  $('saved-content').innerHTML = '';
+  clearEl($('saved-content'));
   hide($('saved-empty'));
   show($('saved-loading'));
 
@@ -840,11 +882,11 @@ async function loadSaved() {
 
     const label = document.createElement('div');
     label.className = 'site-label';
-    label.innerHTML = `
+    setSafeHtml(label, `
       <span class="site-monogram" style="background:${mono.bg};color:${mono.fg};border-color:${mono.bd}" aria-hidden="true">${esc(initial)}</span>
       <span>${esc(hostname)}</span>
       ${isCurrent ? `<span class="site-current-pill">${esc(t('currentSitePill'))}</span>` : ''}
-    `;
+    `);
 
     const groupDiv = document.createElement('div');
     groupDiv.className = 'site-group';
@@ -859,19 +901,18 @@ async function loadSaved() {
 
     group.forEach(s => {
       const isImported = s.imported === true;
-      const isLegacySync = s.fromCloud === true;
       const isActive = Boolean(activeSnapId && String(s.id || s.label || '') === activeSnapId);
 
       const card = document.createElement('div');
       card.className = 'scard'
-        + (isActive ? ' active-snap' : (isLegacySync ? ' legacy-sync' : (isImported ? ' imported' : '')));
+        + (isActive ? ' active-snap' : (isImported ? ' imported' : ''));
       card.dataset.key = s.key;
 
       const row1 = document.createElement('div');
       row1.className = 'scard-row1';
 
       const dot = document.createElement('span');
-      dot.className = 'status-dot ' + (isActive ? 'amber' : (isLegacySync ? 'purple' : (isImported ? 'blue' : 'green')));
+      dot.className = 'status-dot ' + (isActive ? 'amber' : (isImported ? 'blue' : 'green'));
       dot.dataset.dotKey = s.key;
 
       const nameEl = document.createElement('div');
@@ -889,12 +930,7 @@ async function loadSaved() {
         row1.appendChild(activeBadge);
       }
 
-      if (isLegacySync) {
-        const lb = document.createElement('span');
-        lb.className = 'tag-badge tag-legacy';
-        lb.textContent = t('tagLegacy');
-        row1.appendChild(lb);
-      } else if (isImported) {
+      if (isImported) {
         const ib = document.createElement('span');
         ib.className = 'tag-badge tag-imported';
         ib.textContent = t('tagImport');
@@ -905,10 +941,10 @@ async function loadSaved() {
       info.className = 'scard-info';
       const savedDate = s.savedAt ? new Date(s.savedAt).toLocaleString(dateLocale()) : '—';
       const cookieCount = typeof s.count === 'number' ? s.count : (Array.isArray(s.cookies) ? s.cookies.length : 0);
-      info.innerHTML = `
+      setSafeHtml(info, `
         <span class="scard-meta-item">${ICONS.cookie}<span>${esc(t('cookiesCount', cookieCount))}</span></span>
         <span class="scard-meta-item">${ICONS.clock}<span>${esc(savedDate)}</span></span>
-      `;
+      `);
 
       const acts = document.createElement('div');
       acts.className = 'scard-actions';
@@ -947,13 +983,13 @@ function showOverwriteModal(siteSnaps, cookieCount, onChoose, onNew, onCancel) {
 
   const hdr = document.createElement('div');
   hdr.className = 'modal-hdr';
-  hdr.innerHTML = `
+  setSafeHtml(hdr, `
     <div class="modal-ico accent" aria-hidden="true">${ICONS.restore}</div>
     <div style="flex:1;min-width:0">
       <h3>${esc(t('overwriteTitle'))}</h3>
       <p class="modal-sub">${esc(t('overwriteSub', cookieCount))}</p>
     </div>
-  `;
+  `);
 
   const closeBtn = makeBtn(
     '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
@@ -974,13 +1010,13 @@ function showOverwriteModal(siteSnaps, cookieCount, onChoose, onNew, onCancel) {
     row.style.cssText = 'width:100%;justify-content:space-between;padding:9px 11px;text-align:left';
     const date = s.savedAt ? new Date(s.savedAt).toLocaleString(dateLocale()) : '';
     const count = typeof s.count === 'number' ? s.count : (Array.isArray(s.cookies) ? s.cookies.length : 0);
-    row.innerHTML = `
+    setSafeHtml(row, `
       <span style="flex:1;min-width:0;overflow:hidden">
         <span style="display:block;font-weight:700;color:var(--text);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.label)}</span>
         <span style="display:block;font-size:10px;color:var(--muted)">${esc(date)}</span>
       </span>
       <span class="badge badge-success" style="flex-shrink:0">${esc(t('cookiesCount', count))}</span>
-    `;
+    `);
     row.addEventListener('click', () => { overlay.remove(); onChoose(s.label); });
     list.appendChild(row);
   });
@@ -1130,18 +1166,18 @@ function copySnap(cookies, btnEl = null) {
     .then(() => {
       swalSuccess(t('copySuccessTitle'), t('copySuccessDesc', cookies.length));
       if (btnEl) {
-        if (!btnEl.dataset.origHtml) btnEl.dataset.origHtml = btnEl.innerHTML;
+        if (!btnEl._origNodes) btnEl._origNodes = Array.from(btnEl.childNodes).map(n => n.cloneNode(true));
         if (btnEl._copyTimer) clearTimeout(btnEl._copyTimer);
         btnEl.classList.add('copied');
-        btnEl.innerHTML = `${ICONS.check}<span>${esc(t('btnCopied'))}</span>`;
+        setSafeHtml(btnEl, `${ICONS.check}<span>${esc(t('btnCopied'))}</span>`);
         btnEl._copyTimer = setTimeout(() => {
           btnEl.classList.remove('copied');
-          btnEl.innerHTML = btnEl.dataset.origHtml;
+          btnEl.replaceChildren(...btnEl._origNodes.map(n => n.cloneNode(true)));
           if (btnEl.id === 'btn-copy-all-live') {
             const lbl = $('lbl-btn-copy-all-live');
             if (lbl) lbl.textContent = t('btnCopy');
           }
-          delete btnEl.dataset.origHtml;
+          delete btnEl._origNodes;
           delete btnEl._copyTimer;
         }, 1200);
       }
@@ -1281,10 +1317,21 @@ async function processImportedJSON(data, filename) {
   const r = await chrome.storage.local.get('snapshots');
   const snaps = { ...((r && r.snapshots) || {}) };
 
+  let savedCount = 0;
   snapshots.forEach((s, idx) => {
-    const origin = s.origin || (activeTab && activeTab.origin ? activeTab.origin : 'https://imported');
-    const label = s.label || ('Import ' + (idx + 1));
-    const cookies = s.cookies || [];
+    const rawOrigin = s.origin || (activeTab && activeTab.origin ? activeTab.origin : '');
+    let origin = rawOrigin;
+    try {
+      const parsedOrigin = new URL(rawOrigin);
+      origin = (parsedOrigin.protocol === 'http:' || parsedOrigin.protocol === 'https:') ? parsedOrigin.origin : '';
+    } catch {
+      origin = '';
+    }
+    if (!origin) return;
+    const label = String(s.label || ('Import ' + (idx + 1))).trim();
+    if (!label || ['__proto__', 'constructor', 'prototype'].includes(label)) return;
+    const cookies = sanitizeCookiesArray(s.cookies);
+    if (!cookies.length) return;
     const key = origin + '::' + label;
     snaps[key] = {
       key,
@@ -1295,10 +1342,16 @@ async function processImportedJSON(data, filename) {
       savedAt: s.savedAt || new Date().toISOString(),
       imported: true
     };
+    savedCount++;
   });
 
+  if (!savedCount) {
+    swalError(t('emptyDataTitle'), t('emptyJsonCookiesDesc'));
+    return;
+  }
+
   await chrome.storage.local.set({ snapshots: snaps });
-  swalSuccess(t('importSuccessTitle'), t('importSuccessDesc', snapshots.length));
+  swalSuccess(t('importSuccessTitle'), t('importSuccessDesc', savedCount));
   $('import-zone').classList.remove('visible');
   loadSaved();
 }
@@ -1312,10 +1365,10 @@ function initLive() {
 
 function renderLiveEmpty(message) {
   const el = $('live-empty');
-  el.innerHTML = `
+  setSafeHtml(el, `
     <div class="empty-ico" aria-hidden="true">${ICONS.search}</div>
     <div class="empty-txt">${message}</div>
-  `;
+  `);
   show(el);
 }
 
@@ -1372,9 +1425,9 @@ function applyLiveSearch() {
 
 function renderLive() {
   const list = $('live-list');
-  list.innerHTML = '';
+  clearEl(list);
   if (!filteredLive.length) {
-    list.innerHTML = `<div class="empty"><div class="empty-ico" aria-hidden="true">${ICONS.search}</div><div class="empty-txt">${esc(t('emptyLiveSearch'))}</div></div>`;
+    setSafeHtml(list, `<div class="empty"><div class="empty-ico" aria-hidden="true">${ICONS.search}</div><div class="empty-txt">${esc(t('emptyLiveSearch'))}</div></div>`);
     return;
   }
 
@@ -1434,7 +1487,7 @@ function renderLive() {
     const delCookieBtn = makeBtn(`${ICONS.trash}<span>${esc(t('btnDeleteShort'))}</span>`, 'btn btn-soft-danger btn-xs', async () => {
       const result = await swalConfirm(t('delCookieTitle', c.name), t('delCookieBody'), t('delCookieConfirm'), 'danger');
       if (!result.isConfirmed) return;
-      const res = await sendBg({ action: 'deleteCookie', cookieName: c.name, url: activeTab.url });
+      const res = await sendBg({ action: 'deleteCookie', cookie: c, cookieName: c.name, url: activeTab.url });
       if (res && res.success) {
         swalSuccess(t('delSuccessTitle'), `"${c.name}"`);
         loadLive();
@@ -1514,6 +1567,74 @@ $('btn-copy-all-live').addEventListener('click', () => {
 // TAB 3: LOCAL BACKUP & RESTORE (.bak)
 // ═══════════════════════════════════════════════════════════════════════════════
 const BAK_MAGIC = 'CMBAK1';
+const BAK_VERSION = 3;
+const BAK_PBKDF2_ITERATIONS = 310000;
+
+function bytesToBase64(bytes) {
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+function base64ToBytes(b64) {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+async function deriveAesGcmKey(passphrase, saltBytes, iterations, usages) {
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(passphrase),
+    'PBKDF2',
+    false,
+    ['deriveKey']
+  );
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+    keyMaterial,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    usages
+  );
+}
+
+async function encryptBackupPayload(payload, passphrase) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveAesGcmKey(passphrase, salt, BAK_PBKDF2_ITERATIONS, ['encrypt']);
+  const encoded = new TextEncoder().encode(JSON.stringify(payload));
+  const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, encoded);
+  return {
+    magic: BAK_MAGIC,
+    version: BAK_VERSION,
+    kdf: 'PBKDF2-SHA256',
+    iterations: BAK_PBKDF2_ITERATIONS,
+    cipher: 'AES-256-GCM',
+    salt: bytesToBase64(salt),
+    iv: bytesToBase64(iv),
+    encrypted: true,
+    exportedAt: payload.exportedAt,
+    data: bytesToBase64(new Uint8Array(ciphertext))
+  };
+}
+
+async function decryptBackupPayload(envelope, passphrase) {
+  const iterations = Number(envelope.iterations) > 0 ? Number(envelope.iterations) : BAK_PBKDF2_ITERATIONS;
+  const salt = base64ToBytes(envelope.salt);
+  const iv = base64ToBytes(envelope.iv);
+  const ciphertext = base64ToBytes(envelope.data);
+  const key = await deriveAesGcmKey(passphrase, salt, iterations, ['decrypt']);
+  const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
+  return JSON.parse(new TextDecoder().decode(plaintext));
+}
 
 function initBackup() {
   refreshBackupStats();
@@ -1537,6 +1658,21 @@ async function refreshBackupStats() {
 
   const r2 = await chrome.storage.local.get('snapshots');
   $('bstat-snaps').textContent = String(Object.keys((r2 && r2.snapshots) || {}).length);
+
+  const noteEl = $('bak-storage-note');
+  if (noteEl && chrome.storage.local.getBytesInUse) {
+    try {
+      const bytes = await chrome.storage.local.getBytesInUse(null);
+      const quota = (chrome.storage.local.QUOTA_BYTES || 10485760);
+      const mb = (bytes / (1024 * 1024)).toFixed(2);
+      const pct = Math.min(100, Math.round((bytes / quota) * 100));
+      noteEl.textContent = pct >= 80 ? t('storageWarnText', mb, pct) : t('storageUsageText', mb, pct);
+      noteEl.className = 'storage-quota-note' + (pct >= 80 ? ' warn' : '');
+      show(noteEl);
+    } catch {
+      hide(noteEl);
+    }
+  }
 }
 
 async function buildBackupPayload() {
@@ -1558,7 +1694,7 @@ async function buildBackupPayload() {
 
   return {
     magic: BAK_MAGIC,
-    version: 3,
+    version: BAK_VERSION,
     exportedAt: new Date().toISOString(),
     encrypted: false,
     browserCookies: allCookies,
@@ -1573,7 +1709,7 @@ $('btn-toggle-bak-pw').addEventListener('click', () => {
   const btnEl = $('btn-toggle-bak-pw');
   const isHidden = inp.type === 'password';
   inp.type = isHidden ? 'text' : 'password';
-  btnEl.innerHTML = isHidden ? ICONS.eyeOff : ICONS.eye;
+  setSafeHtml(btnEl, isHidden ? ICONS.eyeOff : ICONS.eye);
 });
 
 $('btn-do-export-file').addEventListener('click', doExportFile);
@@ -1605,14 +1741,14 @@ async function doExportFile() {
   let fileContent;
   if (passphrase) {
     payload.encrypted = true;
-    const cipher = CryptoJS.AES.encrypt(JSON.stringify(payload), passphrase).toString();
-    fileContent = JSON.stringify({
-      magic: BAK_MAGIC,
-      version: 2,
-      encrypted: true,
-      exportedAt: payload.exportedAt,
-      data: cipher
-    });
+    try {
+      const envelope = await encryptBackupPayload(payload, passphrase);
+      fileContent = JSON.stringify(envelope);
+    } catch (e) {
+      prog.style.display = 'none';
+      swalError(t('collectErrTitle'), e.message);
+      return;
+    }
   } else {
     fileContent = JSON.stringify(payload, null, 2);
   }
@@ -1700,6 +1836,11 @@ async function doImportBackup(file) {
   let payload = parsed;
 
   if (parsed.encrypted) {
+    if (!parsed.salt || !parsed.iv || parsed.cipher !== 'AES-256-GCM') {
+      prog.style.display = 'none';
+      swalError(t('legacyBakTitle'), t('legacyBakDesc'));
+      return;
+    }
     prog.style.display = 'none';
     const dlg = await openAppDialog({
       tone: 'warn',
@@ -1721,10 +1862,7 @@ async function doImportBackup(file) {
     prog.style.display = 'block';
     bar.style.width = '50%';
     try {
-      const bytes = CryptoJS.AES.decrypt(parsed.data, dlg.value);
-      const plain = bytes.toString(CryptoJS.enc.Utf8);
-      if (!plain) throw new Error('empty');
-      payload = JSON.parse(plain);
+      payload = await decryptBackupPayload(parsed, dlg.value);
     } catch {
       prog.style.display = 'none';
       swalError(t('wrongPwTitle'), t('wrongPwDesc'));
@@ -1752,7 +1890,7 @@ function showRestoreConfirmModal({ savedAt, hasBrowserCookies, cookieCount, doma
 
     const dateStr = savedAt ? new Date(savedAt).toLocaleString(dateLocale()) : t('unknownDate');
 
-    modal.innerHTML = `
+    setSafeHtml(modal, `
       <div class="modal-hdr">
         <div class="modal-ico accent" aria-hidden="true">${ICONS.restore}</div>
         <div>
@@ -1784,7 +1922,7 @@ function showRestoreConfirmModal({ savedAt, hasBrowserCookies, cookieCount, doma
         <button type="button" class="btn btn-neutral" id="rcm-cancel">${esc(t('cancelBtn'))}</button>
         <button type="button" class="btn btn-primary" id="rcm-ok">${esc(t('restoreNowBtn'))}</button>
       </div>
-    `;
+    `);
 
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
@@ -1797,7 +1935,10 @@ function showRestoreConfirmModal({ savedAt, hasBrowserCookies, cookieCount, doma
 }
 
 async function applyBackupPayload(payload, savedAt) {
-  const { snapshots: newSnaps = [], browserCookies = [], domainCount = 0 } = payload;
+  const rawSnaps = Array.isArray(payload.snapshots) ? payload.snapshots : [];
+  const browserCookies = sanitizeCookiesArray(payload.browserCookies);
+  const newSnaps = rawSnaps.filter(s => s && isValidHttpOrigin(s.origin) && Array.isArray(s.cookies));
+  const domainCount = Number(payload.domainCount) || new Set(browserCookies.map(c => c.domain.replace(/^\./, ''))).size;
   const hasBrowserCookies = browserCookies.length > 0;
   const hasSnapshots = newSnaps.length > 0;
 

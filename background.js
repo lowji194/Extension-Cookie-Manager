@@ -1,89 +1,136 @@
 'use strict';
 
-chrome.runtime.onInstalled.addListener(() => {
-  // Chuyển trạng thái "đang load" từ khóa autosave cũ và dọn khóa cấu hình cloud cũ nếu có.
-  chrome.storage.local.get(null).then(async all => {
-    const legacyAutosaveKeys = Object.keys(all).filter(key => key.startsWith('autosave::'));
-    const keysToRemove = [...legacyAutosaveKeys];
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
-    if (Object.prototype.hasOwnProperty.call(all, 'cloudApiUrl')) keysToRemove.push('cloudApiUrl');
-    if (Object.prototype.hasOwnProperty.call(all, 'cloudAutoKey')) keysToRemove.push('cloudAutoKey');
-    if (Object.prototype.hasOwnProperty.call(all, 'timers')) keysToRemove.push('timers');
+chrome.runtime.onMessage.addListener((req, sender, sendResponse) => {
+  if (sender && sender.id && sender.id !== chrome.runtime.id) return false;
+  if (!req || typeof req.action !== 'string') return false;
 
-    if (legacyAutosaveKeys.length) {
-      const activeCookieSessions = { ...(all.activeCookieSessions || {}) };
-      for (const key of legacyAutosaveKeys) {
-        const legacy = all[key];
-        const origin = key.slice('autosave::'.length);
-        if (legacy && legacy.name) {
-          activeCookieSessions[normalizeCookieSite(origin)] = String(legacy.name);
-        }
-      }
-      await chrome.storage.local.set({ activeCookieSessions });
-    }
-
-    if (keysToRemove.length) {
-      await chrome.storage.local.remove(keysToRemove);
-    }
-  }).catch(() => {});
+  switch (req.action) {
+    case 'getActiveTab':
+      getActiveTab(sendResponse);
+      return true;
+    case 'getAllCookies':
+      getAllBackupCookies(sendResponse);
+      return true;
+    case 'getCookiesForUrl':
+      getCookiesForUrl(req.url, sendResponse);
+      return true;
+    case 'saveCookies':
+      saveCookies(req.label, req.origin, req.cookies, sendResponse);
+      return true;
+    case 'getSavedAll':
+      getSavedAll(sendResponse);
+      return true;
+    case 'restoreCookies':
+      restoreCookies(req.cookies, sendResponse);
+      return true;
+    case 'deleteSnapshot':
+      deleteSnapshot(req.key, sendResponse);
+      return true;
+    case 'deleteCookie':
+      deleteCookie(req, sendResponse);
+      return true;
+    case 'logoutCookies':
+      logoutCookies(req.cookies, sendResponse);
+      return true;
+    default:
+      return false;
+  }
 });
 
-chrome.runtime.onMessage.addListener((req, _sender, sendResponse) => {
-  if (!req || !req.action) return false;
-
-  if (req.action === 'getActiveTab')            { getActiveTab(sendResponse);                              return true; }
-  if (req.action === 'getAllCookies')           { getAllBackupCookies(sendResponse);                       return true; }
-  // Giữ alias cũ để tương thích bản sao lưu trước đây.
-  if (req.action === 'getAllPersistentCookies') { getAllBackupCookies(sendResponse);                       return true; }
-  if (req.action === 'getCookiesForUrl')        { getCookiesForUrl(req.url, sendResponse);                 return true; }
-  if (req.action === 'saveCookies')             { saveCookies(req.label, req.origin, req.cookies, sendResponse); return true; }
-  if (req.action === 'getSavedAll')             { getSavedAll(sendResponse);                               return true; }
-  if (req.action === 'restoreCookies')          { restoreCookies(req.cookies, sendResponse);               return true; }
-  if (req.action === 'deleteSnapshot')          { deleteSnapshot(req.key, sendResponse);                   return true; }
-  if (req.action === 'deleteCookie')            { deleteCookieByName(req.cookieName, req.url, sendResponse); return true; }
-  if (req.action === 'logoutCookies')           { logoutCookies(req.cookies, sendResponse);                return true; }
-
-  return false;
-});
-
-function normalizeCookieSite(value) {
-  if (!value) return '';
+function isValidHttpOrigin(origin) {
+  if (typeof origin !== 'string' || !origin) return false;
   try {
-    const url = value.includes('://') ? new URL(value) : new URL('https://' + value);
-    return url.hostname.toLowerCase().replace(/^www\./, '');
+    const u = new URL(origin);
+    return (u.protocol === 'http:' || u.protocol === 'https:') && u.origin === origin;
   } catch {
-    return String(value).toLowerCase().trim().replace(/^www\./, '').split('/')[0];
+    return false;
   }
 }
 
-function buildCookieDetails(c, expirationOverride = null) {
-  const base = c.domain.startsWith('.') ? c.domain.slice(1) : c.domain;
-  const path = c.path || '/';
+function isValidHttpUrl(urlStr) {
+  if (typeof urlStr !== 'string' || !urlStr) return false;
+  try {
+    const u = new URL(urlStr);
+    return u.protocol === 'http:' || u.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
+function normalizePartitionKey(partitionKey) {
+  if (!partitionKey || typeof partitionKey !== 'object') return undefined;
+  if (typeof partitionKey.topLevelSite !== 'string' || !partitionKey.topLevelSite) return undefined;
+  const out = { topLevelSite: partitionKey.topLevelSite };
+  if (typeof partitionKey.hasCrossSiteAncestor === 'boolean') {
+    out.hasCrossSiteAncestor = partitionKey.hasCrossSiteAncestor;
+  }
+  return out;
+}
+
+function buildCookieUrl(c) {
+  const rawDomain = typeof c.domain === 'string' ? c.domain.trim() : '';
+  if (!rawDomain) throw new Error('Missing cookie domain');
+  const base = rawDomain.startsWith('.') ? rawDomain.slice(1) : rawDomain;
+  if (!base || /[\s/\\?#]/.test(base)) throw new Error('Invalid cookie domain');
+  const path = typeof c.path === 'string' && c.path.startsWith('/') ? c.path : '/';
   const scheme = c.secure ? 'https://' : 'http://';
+  return { url: scheme + base + path, path };
+}
+
+function buildCookieDetails(c, expirationOverride = null) {
+  if (!c || typeof c !== 'object') throw new Error('Invalid cookie object');
+  const name = typeof c.name === 'string' ? c.name : '';
+  if (!name) throw new Error('Missing cookie name');
+  const value = typeof c.value === 'string' ? c.value : String(c.value ?? '');
+  const { url, path } = buildCookieUrl(c);
+
   const det = {
-    url: scheme + base + path,
-    name: c.name,
-    value: c.value,
+    url,
+    name,
+    value,
     path,
     secure: !!c.secure,
     httpOnly: !!c.httpOnly,
-    sameSite: c.sameSite || 'unspecified'
+    sameSite: ['no_restriction', 'lax', 'strict', 'unspecified'].includes(c.sameSite)
+      ? c.sameSite
+      : 'unspecified'
   };
 
-  // Host-only và __Host- cookie không được có thuộc tính Domain.
-  if (!c.hostOnly && !String(c.name || '').startsWith('__Host-')) {
-    det.domain = c.domain;
+  // Host-only and __Host- cookies must not include a Domain attribute.
+  if (!c.hostOnly && !name.startsWith('__Host-')) {
+    det.domain = c.domain.trim();
   }
-  if (c.storeId !== undefined && c.storeId !== null) det.storeId = c.storeId;
-  if (c.partitionKey) det.partitionKey = c.partitionKey;
+  if (c.storeId !== undefined && c.storeId !== null && c.storeId !== '') {
+    det.storeId = String(c.storeId);
+  }
+  const pk = normalizePartitionKey(c.partitionKey);
+  if (pk) det.partitionKey = pk;
 
   if (expirationOverride !== null) {
     det.expirationDate = expirationOverride;
-  } else if (!c.session && c.expirationDate) {
+  } else if (!c.session && typeof c.expirationDate === 'number' && Number.isFinite(c.expirationDate)) {
     det.expirationDate = c.expirationDate;
   }
 
   return det;
+}
+
+function buildRemoveDetails(c) {
+  const { url } = buildCookieUrl(c);
+  const details = { url, name: String(c.name) };
+  if (c.storeId !== undefined && c.storeId !== null && c.storeId !== '') {
+    details.storeId = String(c.storeId);
+  }
+  const pk = normalizePartitionKey(c.partitionKey);
+  if (pk) details.partitionKey = pk;
+  return details;
+}
+
+function cookieIdentityKey(c) {
+  const pk = c.partitionKey ? JSON.stringify(normalizePartitionKey(c.partitionKey) || '') : '';
+  return `${c.name}|${c.domain}|${c.path || '/'}|${c.storeId || ''}|${pk}`;
 }
 
 async function getActiveTab(cb) {
@@ -113,7 +160,6 @@ async function getAllBackupCookies(cb) {
   try {
     const all = await chrome.cookies.getAll({});
     const now = Date.now() / 1000;
-    // Giữ session cookie vì là một phần trạng thái đăng nhập hiện tại; chỉ loại persistent cookie đã hết hạn.
     const cookies = all.filter(c => c.session || !c.expirationDate || c.expirationDate > now);
     cb({
       success: true,
@@ -130,10 +176,14 @@ async function getAllBackupCookies(cb) {
 
 async function getCookiesForUrl(url, cb) {
   try {
+    if (!isValidHttpUrl(url)) {
+      cb({ success: false, error: 'Only HTTP/HTTPS URLs are supported' });
+      return;
+    }
     const cookies = await chrome.cookies.getAll({ url });
     const seen = new Set();
     const unique = cookies.filter(c => {
-      const k = `${c.name}|${c.domain}|${c.path || '/'}|${c.partitionKey ? JSON.stringify(c.partitionKey) : ''}`;
+      const k = cookieIdentityKey(c);
       if (seen.has(k)) return false;
       seen.add(k);
       return true;
@@ -146,20 +196,29 @@ async function getCookiesForUrl(url, cb) {
 
 async function saveCookies(label, origin, cookies, cb) {
   try {
+    const cleanLabel = typeof label === 'string' ? label.trim() : '';
+    if (!cleanLabel) throw new Error('Snapshot name is required');
+    if (!isValidHttpOrigin(origin)) throw new Error('Invalid website origin');
+    if (!Array.isArray(cookies)) throw new Error('Cookies payload must be an array');
+
+    const key = origin + '::' + cleanLabel;
+    if (FORBIDDEN_KEYS.has(key) || FORBIDDEN_KEYS.has(cleanLabel)) {
+      throw new Error('Invalid snapshot name');
+    }
+
     const res = await chrome.storage.local.get('snapshots');
-    const snapshots = res.snapshots || {};
-    const key = origin + '::' + label;
+    const snapshots = Object.assign(Object.create(null), res.snapshots || {});
 
     snapshots[key] = {
       key,
-      label,
+      label: cleanLabel,
       origin,
       cookies,
       savedAt: new Date().toISOString(),
       count: cookies.length
     };
 
-    await chrome.storage.local.set({ snapshots });
+    await chrome.storage.local.set({ snapshots: { ...snapshots } });
     cb({ success: true, key });
   } catch (e) {
     cb({ success: false, error: e.message });
@@ -177,6 +236,7 @@ async function getSavedAll(cb) {
 
 async function restoreCookies(cookies, cb) {
   try {
+    if (!Array.isArray(cookies)) throw new Error('Cookies payload must be an array');
     let ok = 0;
     let fail = 0;
     const failures = [];
@@ -191,11 +251,11 @@ async function restoreCookies(cookies, cb) {
         fail++;
         if (failures.length < 100) {
           failures.push({
-            name: c.name || '',
-            domain: c.domain || '',
-            path: c.path || '/',
-            storeId: c.storeId ?? '',
-            partitioned: !!c.partitionKey,
+            name: c && c.name ? String(c.name) : '',
+            domain: c && c.domain ? String(c.domain) : '',
+            path: c && c.path ? String(c.path) : '/',
+            storeId: c && c.storeId !== undefined ? c.storeId : '',
+            partitioned: !!(c && c.partitionKey),
             error: e && e.message ? e.message : String(e)
           });
         }
@@ -210,29 +270,39 @@ async function restoreCookies(cookies, cb) {
 
 async function deleteSnapshot(key, cb) {
   try {
+    if (typeof key !== 'string' || !key || FORBIDDEN_KEYS.has(key)) {
+      throw new Error('Invalid snapshot key');
+    }
     const res = await chrome.storage.local.get('snapshots');
-    const snapshots = res.snapshots || {};
+    const snapshots = Object.assign(Object.create(null), res.snapshots || {});
     delete snapshots[key];
-    await chrome.storage.local.set({ snapshots });
+    await chrome.storage.local.set({ snapshots: { ...snapshots } });
     cb({ success: true });
   } catch (e) {
     cb({ success: false, error: e.message });
   }
 }
 
-async function deleteCookieByName(name, url, cb) {
+async function deleteCookie(req, cb) {
   try {
+    // Prefer exact cookie deletion when full cookie attributes are provided.
+    if (req.cookie && typeof req.cookie === 'object' && req.cookie.name && req.cookie.domain) {
+      const details = buildRemoveDetails(req.cookie);
+      const removed = await chrome.cookies.remove(details);
+      if (!removed) {
+        // Fallback: expire the cookie explicitly if remove returned null.
+        const pastTime = Math.floor(Date.now() / 1000) - 1;
+        await chrome.cookies.set(buildCookieDetails(req.cookie, pastTime));
+      }
+      cb({ success: true });
+      return;
+    }
+
+    const { cookieName: name, url } = req;
+    if (!name || !isValidHttpUrl(url)) throw new Error('Invalid cookie delete request');
     const cookies = await chrome.cookies.getAll({ url, name });
     for (const c of cookies) {
-      const base = c.domain.startsWith('.') ? c.domain.slice(1) : c.domain;
-      const scheme = c.secure ? 'https://' : 'http://';
-      const details = {
-        url: scheme + base + (c.path || '/'),
-        name: c.name
-      };
-      if (c.storeId !== undefined && c.storeId !== null) details.storeId = c.storeId;
-      if (c.partitionKey) details.partitionKey = c.partitionKey;
-      await chrome.cookies.remove(details);
+      await chrome.cookies.remove(buildRemoveDetails(c));
     }
     cb({ success: true });
   } catch (e) {
@@ -242,14 +312,17 @@ async function deleteCookieByName(name, url, cb) {
 
 async function logoutCookies(cookies, cb) {
   try {
+    if (!Array.isArray(cookies)) throw new Error('Cookies payload must be an array');
     let expired = 0;
     let fail = 0;
     const pastTime = Math.floor(Date.now() / 1000) - 1;
 
     for (const c of cookies) {
       try {
-        const det = buildCookieDetails(c, pastTime);
-        await chrome.cookies.set(det);
+        const removed = await chrome.cookies.remove(buildRemoveDetails(c));
+        if (!removed) {
+          await chrome.cookies.set(buildCookieDetails(c, pastTime));
+        }
         expired++;
       } catch {
         fail++;
