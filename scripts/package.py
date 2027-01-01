@@ -49,7 +49,12 @@ def build_firefox_manifest(base: dict) -> dict:
             "id": "cookie-manager@theloi.io.vn",
             "strict_min_version": "140.0",
             "data_collection_permissions": {
-                "required": ["none"]
+                # Required by Mozilla for optional-only transmission.
+                "required": ["none"],
+                "optional": [
+                    "authenticationInfo", "browsingActivity",
+                    "websiteActivity", "personallyIdentifyingInfo"
+                ]
             },
         }
     }
@@ -70,6 +75,11 @@ def main() -> None:
     for p in (chrome_edge_zip, firefox_zip):
         size_kb = p.stat().st_size / 1024
         print(f"Built {p.name} ({size_kb:.1f} KB)")
+        with zipfile.ZipFile(p) as zf:
+            if zf.testzip() is not None:
+                raise RuntimeError(f"Archive integrity check failed: {p.name}")
+            for entry in zf.infolist():
+                print(f"  {entry.filename}: {entry.file_size} bytes")
 
 
 if __name__ == "__main__":

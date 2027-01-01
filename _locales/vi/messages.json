@@ -4,7 +4,7 @@
     "description": "Tên hiển thị của tiện ích trên kho tiện ích trình duyệt"
   },
   "extDesc": {
-    "message": "Lưu, xem, chuyển đổi, nhập/xuất và sao lưu cookie cục bộ theo từng trang với mã hoá AES-256-GCM. 100% ngoại tuyến.",
+    "message": "Quản lý cookie cục bộ, tùy chọn sao lưu GitHub Gist mã hóa AES-256-GCM.",
     "description": "Mô tả ngắn của tiện ích cho kho tiện ích trình duyệt (tối đa 132 ký tự)"
   }
 }

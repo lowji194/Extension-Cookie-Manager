@@ -21,7 +21,7 @@
     <div class="hdr-meta">
       <div class="hdr-title-row">
         <span class="hdr-title">Cookie Manager</span>
-        <span class="hdr-ver">v7.6</span>
+        <span class="hdr-ver">v7.7.1</span>
       </div>
       <div class="hdr-sub" id="hdr-sub">Detecting current tab...</div>
     </div>
@@ -182,102 +182,331 @@
 
   <!-- Panel: Local Backup & Restore -->
   <section class="panel" id="panel-backup" role="tabpanel">
-    <div class="privacy-pill">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-        <path d="m9 12 2 2 4-4"/>
-      </svg>
-      <span id="lbl-privacy-pill">100% local on your device — zero external servers or tracking</span>
-    </div>
-
-    <div class="backup-stats" id="backup-stats">
-      <div class="bstat">
-        <div class="bstat-v" id="bstat-cookies">—</div>
-        <div class="bstat-l" id="lbl-stat-cookies">Browser cookies</div>
-      </div>
-      <div class="bstat">
-        <div class="bstat-v" id="bstat-sites">—</div>
-        <div class="bstat-l" id="lbl-stat-sites">Websites</div>
-      </div>
-      <div class="bstat">
-        <div class="bstat-v" id="bstat-snaps">—</div>
-        <div class="bstat-l" id="lbl-stat-snaps">Saved snapshots</div>
-      </div>
-    </div>
-
-    <div class="backup-section">
-      <div class="backup-section-title">
+    <div class="sub-tabs" role="tablist" aria-label="Backup mode">
+      <button type="button" class="sub-tab active" role="tab" aria-selected="true" data-bmode="local" id="btn-bmode-local">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" x2="12" y1="15" y2="3"/>
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+          <polyline points="14 2 14 8 20 8"/>
         </svg>
-        <span id="lbl-export-title">Export backup file (.bak)</span>
-      </div>
-
-      <div class="backup-field">
-        <label class="field-lbl" for="bak-backup-name" id="lbl-bak-name">File name (optional)</label>
-        <input class="inp" id="bak-backup-name" placeholder="e.g. cookie-backup-2026-01-15" autocomplete="off" />
-      </div>
-
-      <div class="backup-field">
-        <label class="field-lbl" for="bak-export-password" id="lbl-bak-pw">
-          AES-256-GCM encryption password <span class="field-opt">(leave empty for plain)</span>
-        </label>
-        <div class="pw-input-wrap">
-          <input class="inp" type="password" id="bak-export-password" placeholder="Optional password to protect backup..." autocomplete="new-password" />
-          <button type="button" class="pw-toggle" id="btn-toggle-bak-pw" title="Show/hide password" aria-label="Show/hide password">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <button type="button" class="btn btn-primary btn-full" id="btn-do-export-file">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" x2="12" y1="15" y2="3"/>
-        </svg>
-        <span id="lbl-btn-export-bak">Download backup file (.bak)</span>
+        <span id="lbl-bmode-local">Local file (.bak)</span>
       </button>
-
-      <div class="backup-progress" id="bak-export-progress">
-        <div class="backup-progress-bar" id="bak-export-bar" style="width:0%"></div>
-      </div>
-    </div>
-
-    <div class="backup-section">
-      <div class="backup-section-title">
+      <button type="button" class="sub-tab" role="tab" aria-selected="false" data-bmode="github" id="btn-bmode-github">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-          <path d="M3 3v5h5"/>
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
         </svg>
-        <span id="lbl-restore-title">Restore from file (.bak)</span>
+        <span id="lbl-bmode-github">GitHub Sync</span>
+        <span class="sub-tab-dot" id="github-tab-dot" hidden aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="backup-pane active" id="bpane-local">
+      <div class="backup-summary">
+        <div class="backup-stats" id="backup-stats">
+          <div class="bstat">
+            <div class="bstat-v" id="bstat-cookies">—</div>
+            <div class="bstat-l" id="lbl-stat-cookies">Cookies</div>
+          </div>
+          <div class="bstat">
+            <div class="bstat-v" id="bstat-sites">—</div>
+            <div class="bstat-l" id="lbl-stat-sites">Websites</div>
+          </div>
+          <div class="bstat">
+            <div class="bstat-v" id="bstat-snaps">—</div>
+            <div class="bstat-l" id="lbl-stat-snaps">Snapshots</div>
+          </div>
+        </div>
+        <div class="storage-meter" id="bak-storage-wrap" style="display:none">
+          <div class="storage-meter-bar"><span id="bak-storage-fill" style="width:0%"></span></div>
+          <div class="storage-quota-note" id="bak-storage-note"></div>
+        </div>
       </div>
 
-      <div class="backup-drop" id="backup-drop-zone" role="button" tabindex="0">
-        <div class="backup-drop-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="backup-section">
+        <div class="backup-section-title">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="17 8 12 3 7 8"/>
-            <line x1="12" x2="12" y1="3" y2="15"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
           </svg>
+          <span id="lbl-export-title">Export backup file (.bak)</span>
         </div>
-        <div class="backup-drop-txt" id="lbl-drop-bak">
-          Drop a <strong>.bak</strong> file here or <strong>click to browse</strong>
+
+        <div class="backup-field">
+          <label class="field-lbl" for="bak-backup-name" id="lbl-bak-name">File name (optional)</label>
+          <input class="inp" id="bak-backup-name" placeholder="e.g. cookie-backup-2026-01-15" autocomplete="off" />
         </div>
-        <div class="backup-drop-sub" id="lbl-drop-bak-sub">Supports AES-256-GCM encrypted and unencrypted backups</div>
+
+        <div class="backup-field">
+          <div class="field-lbl-row">
+            <label class="field-lbl" for="bak-export-password" id="lbl-bak-pw">
+              Backup encryption password
+            </label>
+            <span class="pw-state-pill" id="bak-pw-state" data-tone="neutral">Not saved</span>
+          </div>
+          <div class="pw-action-row">
+            <div class="pw-input-wrap">
+              <input class="inp" type="password" id="bak-export-password" minlength="8" placeholder="At least 8 characters..." autocomplete="new-password" />
+              <button type="button" class="pw-toggle" id="btn-toggle-bak-pw" title="Show/hide password" aria-label="Show/hide password" aria-controls="bak-export-password" aria-pressed="false">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="btn btn-neutral btn-sm pw-save-btn" id="btn-save-bak-pw">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+                <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+              </svg>
+              <span id="lbl-btn-save-bak-pw">Save</span>
+            </button>
+          </div>
+          <div class="pw-hint-row">
+            <span class="pw-hint" id="lbl-bak-pw-hint">Shared with GitHub Sync. Leave empty &amp; unsaved for plain .bak.</span>
+            <button type="button" class="pw-clear-link" id="btn-clear-bak-pw" hidden>Clear</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" id="btn-do-export-file">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" x2="12" y1="15" y2="3"/>
+          </svg>
+          <span id="lbl-btn-export-bak">Download backup file (.bak)</span>
+        </button>
+
+        <div class="backup-progress" id="bak-export-progress">
+          <div class="backup-progress-bar" id="bak-export-bar" style="width:0%"></div>
+        </div>
       </div>
 
-      <input type="file" id="backup-restore-file" accept=".bak,.json" />
-      <div class="backup-progress" id="bak-import-progress">
-        <div class="backup-progress-bar" id="bak-import-bar" style="width:0%"></div>
+      <div class="backup-section backup-section-compact">
+        <div class="backup-section-title">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span id="lbl-restore-title">Restore from file (.bak)</span>
+        </div>
+
+        <div class="backup-drop" id="backup-drop-zone" role="button" tabindex="0">
+          <div class="backup-drop-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" x2="12" y1="3" y2="15"/>
+            </svg>
+          </div>
+          <div class="backup-drop-copy">
+            <div class="backup-drop-txt" id="lbl-drop-bak">
+              Drop a <strong>.bak</strong> file here or <strong>click to browse</strong>
+            </div>
+            <div class="backup-drop-sub" id="lbl-drop-bak-sub">Supports encrypted and unencrypted backups</div>
+          </div>
+        </div>
+
+        <input type="file" id="backup-restore-file" accept=".bak,.json" />
+        <div class="backup-progress" id="bak-import-progress">
+          <div class="backup-progress-bar" id="bak-import-bar" style="width:0%"></div>
+        </div>
       </div>
     </div>
-    <div class="storage-quota-note" id="bak-storage-note" style="display:none"></div>
+
+    <div class="backup-pane" id="bpane-github">
+      <section class="backup-section github-card" aria-labelledby="github-title">
+        <div class="github-heading">
+          <div class="backup-section-title github-section-title">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+            <h3 id="github-title" data-gh-text="title">GitHub Backup</h3>
+          </div>
+          <span class="github-status-pill" id="github-status" role="status" aria-live="polite" data-tone="neutral">Not connected</span>
+        </div>
+
+        <div class="privacy-pill github-privacy-pill">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span data-gh-text="privacy">Encrypted locally before saving to your private GitHub backup.</span>
+        </div>
+
+        <form id="github-password-form" class="github-password-form github-shared-pw">
+          <div class="field-lbl-row">
+            <label class="field-lbl" for="github-password" data-gh-text="password">Backup encryption password</label>
+            <span class="pw-state-pill" id="github-pw-state" data-tone="neutral">Not saved</span>
+          </div>
+          <div class="pw-action-row">
+            <div class="pw-input-wrap">
+              <input class="inp" id="github-password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters..." />
+              <button type="button" class="pw-toggle" id="github-show-password" aria-controls="github-password" aria-pressed="false" title="Show/hide password" aria-label="Show/hide password">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm pw-save-btn" id="github-set-password">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/>
+                <path d="M7 3v4a1 1 0 0 0 1 1h7"/>
+              </svg>
+              <span data-gh-text="savePassword">Save</span>
+            </button>
+          </div>
+          <div class="pw-hint-row">
+            <label class="github-option github-remember-inline"><input type="checkbox" id="github-remember" checked /><span data-gh-text="remember">Keep for this browser session</span></label>
+            <button type="button" class="pw-clear-link" id="github-clear-password" data-gh-text="clearPassword" hidden>Clear</button>
+          </div>
+          <p class="github-notice github-pw-gate" id="github-pw-gate" data-gh-text="passwordGate">Save a backup password (at least 8 characters) to enable GitHub sync.</p>
+        </form>
+
+        <div class="github-sync-divider"></div>
+
+        <p class="github-notice" id="github-config-note" data-gh-text="config" hidden>GitHub sign-in is unavailable in this build.</p>
+
+        <button type="button" class="btn btn-primary btn-full github-connect-btn" id="github-connect">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" x2="3" y1="12" y2="12"/>
+          </svg>
+          <span data-gh-text="connect">Sign in with GitHub</span>
+        </button>
+
+        <div class="github-device" id="github-device" hidden>
+          <label class="field-lbl" for="github-device-code" data-gh-text="deviceCode">Device code</label>
+          <div class="github-input-row">
+            <input class="inp github-code-inp" id="github-device-code" readonly />
+            <button type="button" class="btn btn-neutral btn-sm" id="github-copy-code">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span data-gh-text="copy">Copy</span>
+            </button>
+          </div>
+          <p class="github-description" data-gh-text="waiting">Enter this code on GitHub. You can switch tabs—sign-in continues in the background…</p>
+          <div class="github-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-grow" id="github-verify">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/>
+                <path d="M10 14 21 3"/>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+              <span data-gh-text="verify">Open GitHub verification</span>
+            </button>
+            <button type="button" class="btn btn-neutral btn-sm" id="github-cancel-login">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+              </svg>
+              <span data-gh-text="cancel">Cancel</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="github-account" hidden>
+          <div class="github-meta-row">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <p class="github-last" id="github-last-sync"></p>
+          </div>
+
+          <div id="github-ready">
+            <label class="github-auto-row">
+              <span>
+                <strong data-gh-text="auto">Automatic backup</strong>
+                <small data-gh-text="autoHint">Back up when saved snapshots change</small>
+              </span>
+              <span class="toggle-wrap">
+                <input type="checkbox" id="github-auto" role="switch" />
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+
+            <p class="github-notice" id="github-remote-notice" data-gh-text="remoteNewer" hidden>A newer backup is available. Restore and merge first.</p>
+
+            <div class="github-primary-actions">
+              <button type="button" class="btn btn-primary" id="github-upload">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" x2="12" y1="3" y2="15"/>
+                </svg>
+                <span data-gh-text="upload">Back up now</span>
+              </button>
+              <button type="button" class="btn btn-neutral" id="github-download">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+                <span data-gh-text="download">Restore</span>
+              </button>
+            </div>
+          </div>
+
+          <details class="github-advanced" id="github-advanced">
+            <summary>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+              </svg>
+              <span data-gh-text="advanced">Options</span>
+            </summary>
+            <div class="github-advanced-body">
+              <label class="github-option"><input type="checkbox" id="github-all-cookies" /><span data-gh-text="allCookies">Include all browser cookies</span></label>
+              <p class="github-notice" id="github-sensitive" data-gh-text="sensitive" hidden>All browser cookies can contain active login sessions and make the backup much larger.</p>
+              <label class="github-option"><input type="checkbox" id="github-restore-cookies" /><span data-gh-text="restoreCookies">Also restore browser cookies</span></label>
+              <p class="github-description" id="github-restore-hint" data-gh-text="restoreHint" hidden>Restoring cookies can replace active logins.</p>
+
+              <details class="github-subsection" id="github-manual-gist">
+                <summary data-gh-text="manualGist">Link a different backup</summary>
+                <p class="github-description" data-gh-text="gistHint">Your backup is found automatically. Use this only to choose another one.</p>
+                <label class="field-lbl" for="github-gist-id" data-gh-text="gistId">Backup ID</label>
+                <div class="github-input-row">
+                  <input class="inp" id="github-gist-id" autocomplete="off" spellcheck="false" />
+                  <button type="button" class="btn btn-neutral btn-sm" id="github-use-gist">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                    <span data-gh-text="useGist">Link</span>
+                  </button>
+                </div>
+              </details>
+
+              <div class="github-account-actions">
+                <button type="button" class="btn btn-soft-info btn-sm" id="github-open">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"/>
+                    <path d="M10 14 21 3"/>
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  </svg>
+                  <span data-gh-text="open">Open on GitHub</span>
+                </button>
+                <button type="button" class="btn btn-soft-danger btn-sm" id="github-logout">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" x2="9" y1="12" y2="12"/>
+                  </svg>
+                  <span data-gh-text="logout">Disconnect</span>
+                </button>
+              </div>
+              <p class="github-description github-delete-hint" data-gh-text="deleteHint">Disconnecting does not delete your backup on GitHub.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
   </section>
 
   <!-- Reusable Dialog Modal (Alert / Confirm / Prompt) -->
@@ -304,7 +533,7 @@
   </div>
 
   <footer class="footer">
-    <span id="lbl-footer-prefix">Local storage only · Built by </span>
+    <span id="lbl-footer-prefix">Local-first · Built by </span>
     <a href="https://theloi.io.vn/" target="_blank" rel="noopener noreferrer">Nguyễn Thế Lợi</a>
   </footer>
 

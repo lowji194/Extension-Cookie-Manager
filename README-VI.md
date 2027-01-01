@@ -1,3 +1,5 @@
+> v7.7.1: Đồng bộ GitHub Gist mặc định TẮT, sao lưu từ xa luôn mã hóa AES-256-GCM. Đã cấu hình sẵn OAuth App riêng cho Cookie Manager; bạn chỉ đăng nhập, không tạo app hay nhập key. Bản sao lưu mã hóa được tìm tự động. Xem [PRIVACY.md](PRIVACY.md) và [STORE_LISTING.md](STORE_LISTING.md) để thiết lập, cấp quyền và phát hành. Đã lấy cả cookie phân vùng.
+
 # 🍪 Cookie Manager
 
 <p align="center">
@@ -5,8 +7,8 @@
 </p>
 
 <p align="center">
-  <b>A lightweight, secure, and offline cookie and session manager for Chromium browsers.</b><br>
-  <i>Chrome Extension · Manifest V3 · Version 7.5 · 100% Offline & Private</i>
+  <b>A local-first cookie manager with optional encrypted GitHub Gist backup.</b><br>
+  <i>Chrome Extension · Manifest V3 · Version 7.7.1 · Local-first · Optional Encrypted Sync</i>
 </p>
 
 <p align="center">
@@ -27,8 +29,8 @@
 
 ## ✨ Features / Tính năng nổi bật
 
-### 🌐 100% Offline & Local-First (Bảo mật tối đa)
-- **Zero Cloud / No Remote Calls**: Không gửi bất kỳ dữ liệu cookie hay thông tin duyệt web nào ra máy chủ bên ngoài.
+### 🌐 Local-First & Optional Encrypted GitHub Backup
+- **Tùy chọn sao lưu mã hóa**: Dữ liệu mặc định ở máy. Chỉ khi bạn chủ động đăng nhập/bật đồng bộ, bản sao lưu mã hóa được gửi trực tiếp tới GitHub Secret Gist cá nhân.
 - Tuân thủ hoàn toàn chính sách bảo mật của **Chrome Web Store (CWS)**.
 
 ### 📋 Live Cookie Inspection & Fast Export (Quản lý thời gian thực)

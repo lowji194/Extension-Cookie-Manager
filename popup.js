@@ -119,20 +119,28 @@ const I18N = {
     logoutSuccessDesc: n => `Expired ${n} cookies — reloading tab...`,
     logoutErrTitle: 'Sign out failed',
 
-    privacyPill: '100% local on your device — zero external servers or tracking',
-    statCookies: 'Browser cookies',
+    bmodeLocal: 'Local file (.bak)',
+    bmodeGithub: 'GitHub Sync',
+    statCookies: 'Cookies',
     statSites: 'Websites',
-    statSnaps: 'Saved snapshots',
+    statSnaps: 'Snapshots',
     exportSectionTitle: 'Export backup file (.bak)',
     bakNameLabel: 'File name (optional)',
     bakNamePlaceholder: 'e.g. cookie-backup-2026-01-15',
-    bakPwLabelHtml: 'AES-256-GCM encryption password <span class="field-opt">(leave empty for plain)</span>',
-    bakPwPlaceholder: 'Optional password to protect backup...',
+    bakPwLabelHtml: 'Backup encryption password',
+    bakPwPlaceholder: 'At least 8 characters...',
+    bakPwPlaceholderSaved: 'Using saved password (type to change)...',
+    bakPwSaveBtn: 'Save',
+    bakPwClearBtn: 'Clear',
+    bakPwSavedPill: 'Saved',
+    bakPwUnsavedPill: 'Not saved',
+    bakPwHintUnsaved: 'Shared with GitHub Sync. Leave empty & unsaved for plain .bak.',
+    bakPwHintSaved: 'Saved password will encrypt both .bak and GitHub Sync.',
     bakPwToggleTitle: 'Show/hide password',
     btnExportBak: 'Download backup file (.bak)',
     restoreSectionTitle: 'Restore from file (.bak)',
     dropBakHtml: 'Drop a <strong>.bak</strong> file here or <strong>click to browse</strong>',
-    dropBakSub: 'Supports AES-256-GCM encrypted and unencrypted backups',
+    dropBakSub: 'Supports encrypted and unencrypted backups',
 
     collectErrTitle: 'Failed to collect data',
     emptyBackupWarnTitle: 'Nothing to back up',
@@ -143,7 +151,7 @@ const I18N = {
     wrongMagicTitle: 'Invalid backup format',
     wrongMagicDesc: 'This file is not a valid Cookie Manager backup.',
     legacyBakTitle: 'Legacy backup format',
-    legacyBakDesc: 'This encrypted backup uses an older format (v2). Please re-export a new backup in v7.6 for AES-256-GCM encryption.',
+    legacyBakDesc: 'This encrypted backup uses an older format (v2). Please re-export a new backup in v7.7.1 for AES-256-GCM encryption.',
     decryptTitle: 'Decrypt backup file',
     decryptSub: 'This backup is protected with AES-256-GCM encryption',
     decryptLabel: 'Decryption password',
@@ -171,7 +179,7 @@ const I18N = {
     restoreSummarySnaps: (added, ov) => `${added} new, ${ov} overwritten`,
     restoreDoneTitle: 'Restore completed!',
 
-    footerPrefix: 'Local storage only · Built by ',
+    footerPrefix: 'Local-first · Built by ',
     cancelBtn: 'Cancel',
     confirmBtn: 'Confirm'
   },
@@ -285,20 +293,28 @@ const I18N = {
     logoutSuccessDesc: n => `Đặt hết hạn ${n} cookies — đang tải lại trang...`,
     logoutErrTitle: 'Lỗi đăng xuất',
 
-    privacyPill: 'Xử lý 100% cục bộ trên máy — không tải dữ liệu lên máy chủ ngoài',
-    statCookies: 'Cookies trình duyệt',
+    bmodeLocal: 'Tệp cục bộ (.bak)',
+    bmodeGithub: 'GitHub Sync',
+    statCookies: 'Cookie',
     statSites: 'Trang web',
-    statSnaps: 'Snapshots đã lưu',
+    statSnaps: 'Bản lưu',
     exportSectionTitle: 'Xuất file sao lưu (.bak)',
-    bakNameLabel: 'Tên file (tuỳ chọn)',
+    bakNameLabel: 'Tên file (tùy chọn)',
     bakNamePlaceholder: 'vd: cookie-backup-2026-01-15',
-    bakPwLabelHtml: 'Mật khẩu mã hoá AES-256-GCM <span class="field-opt">(để trống nếu không mã hoá)</span>',
-    bakPwPlaceholder: 'Nhập mật khẩu bảo vệ file backup...',
+    bakPwLabelHtml: 'Mật khẩu mã hóa sao lưu',
+    bakPwPlaceholder: 'Tối thiểu 8 ký tự...',
+    bakPwPlaceholderSaved: 'Đang dùng mật khẩu đã lưu (nhập để đổi)...',
+    bakPwSaveBtn: 'Lưu',
+    bakPwClearBtn: 'Xóa',
+    bakPwSavedPill: 'Đã lưu',
+    bakPwUnsavedPill: 'Chưa lưu',
+    bakPwHintUnsaved: 'Dùng chung với GitHub Sync. Bỏ trống nếu xuất file thường.',
+    bakPwHintSaved: 'Sẽ dùng mật khẩu đã lưu cho cả .bak và GitHub Sync.',
     bakPwToggleTitle: 'Hiện/ẩn mật khẩu',
     btnExportBak: 'Tải xuống file sao lưu (.bak)',
     restoreSectionTitle: 'Khôi phục từ file (.bak)',
     dropBakHtml: 'Kéo thả file <strong>.bak</strong> vào đây hoặc <strong>nhấn để chọn</strong>',
-    dropBakSub: 'Tự động nhận diện file mã hoá AES-256-GCM hoặc file thường',
+    dropBakSub: 'Hỗ trợ file mã hóa AES-256-GCM và file thường',
 
     collectErrTitle: 'Lỗi thu thập dữ liệu',
     emptyBackupWarnTitle: 'Không có dữ liệu',
@@ -309,7 +325,7 @@ const I18N = {
     wrongMagicTitle: 'Sai định dạng',
     wrongMagicDesc: 'File này không phải bản sao lưu hợp lệ từ Cookie Manager.',
     legacyBakTitle: 'Định dạng sao lưu cũ',
-    legacyBakDesc: 'File mã hoá này dùng định dạng cũ (v2). Vui lòng xuất lại bản sao lưu mới trên v7.6 để dùng mã hoá AES-256-GCM.',
+    legacyBakDesc: 'File mã hoá này dùng định dạng cũ (v2). Vui lòng xuất lại bản sao lưu mới trên v7.7.1 để dùng mã hoá AES-256-GCM.',
     decryptTitle: 'Giải mã file sao lưu',
     decryptSub: 'File này được bảo vệ bằng AES-256-GCM',
     decryptLabel: 'Mật khẩu giải mã',
@@ -337,7 +353,7 @@ const I18N = {
     restoreSummarySnaps: (added, ov) => `${added} snap mới, ${ov} ghi đè`,
     restoreDoneTitle: 'Khôi phục thành công!',
 
-    footerPrefix: 'Lưu trữ cục bộ · Phát triển bởi ',
+    footerPrefix: 'Ưu tiên cục bộ · Phát triển bởi ',
     cancelBtn: 'Huỷ',
     confirmBtn: 'Xác nhận'
   }
@@ -412,7 +428,7 @@ function sanitizeCookiesArray(arr) {
     c && typeof c === 'object'
     && typeof c.name === 'string' && c.name.length > 0
     && typeof c.domain === 'string' && c.domain.trim().length > 0
-  );
+  ).map(safeExportCookie);
 }
 
 function siteMonogramStyle(hostname) {
@@ -500,23 +516,28 @@ function applyStaticI18n() {
   $('btn-copy-all-live').setAttribute('aria-label', t('btnCopyAllLiveTitle'));
   $('lbl-live-loading').textContent = t('loadingLive');
 
-  $('lbl-privacy-pill').textContent = t('privacyPill');
+  if ($('lbl-bmode-local')) $('lbl-bmode-local').textContent = t('bmodeLocal');
+  if ($('lbl-bmode-github')) $('lbl-bmode-github').textContent = t('bmodeGithub');
+  if ($('lbl-privacy-pill')) $('lbl-privacy-pill').textContent = t('privacyPill');
   $('lbl-stat-cookies').textContent = t('statCookies');
   $('lbl-stat-sites').textContent = t('statSites');
   $('lbl-stat-snaps').textContent = t('statSnaps');
   $('lbl-export-title').textContent = t('exportSectionTitle');
   $('lbl-bak-name').textContent = t('bakNameLabel');
   $('bak-backup-name').placeholder = t('bakNamePlaceholder');
-  setSafeHtml($('lbl-bak-pw'), t('bakPwLabelHtml'));
-  $('bak-export-password').placeholder = t('bakPwPlaceholder');
+  $('lbl-bak-pw').textContent = t('bakPwLabelHtml');
   $('btn-toggle-bak-pw').title = t('bakPwToggleTitle');
   $('btn-toggle-bak-pw').setAttribute('aria-label', t('bakPwToggleTitle'));
+  if ($('lbl-btn-save-bak-pw')) $('lbl-btn-save-bak-pw').textContent = t('bakPwSaveBtn');
+  if ($('btn-clear-bak-pw')) $('btn-clear-bak-pw').textContent = t('bakPwClearBtn');
+  syncPasswordUiState(!!githubUiState?.hasPassword);
   $('lbl-btn-export-bak').textContent = t('btnExportBak');
   $('lbl-restore-title').textContent = t('restoreSectionTitle');
   setSafeHtml($('lbl-drop-bak'), t('dropBakHtml'));
   $('lbl-drop-bak-sub').textContent = t('dropBakSub');
 
   $('lbl-footer-prefix').textContent = t('footerPrefix');
+  githubTranslate();
 
   renderHeaderSub();
 }
@@ -780,7 +801,7 @@ async function refreshLiveCountBadge() {
     hide(badge);
     return;
   }
-  const res = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url });
+  const res = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url, tabId: activeTab.tabId });
   if (res && res.success && Array.isArray(res.cookies)) {
     badge.textContent = String(res.cookies.length);
     show(badge);
@@ -1042,7 +1063,7 @@ async function handleSaveClick() {
     return;
   }
 
-  const cookieRes = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url });
+  const cookieRes = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url, tabId: activeTab.tabId });
   if (!cookieRes || !cookieRes.success || !cookieRes.cookies?.length) {
     swalError(t('errNoCookiesTitle'), t('errNoCookiesSiteDesc'));
     return;
@@ -1186,7 +1207,7 @@ function copySnap(cookies, btnEl = null) {
 }
 
 function exportSnap(s) {
-  const blob = new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(safeExportSnapshot(s), null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -1387,7 +1408,7 @@ async function loadLive() {
   $('live-hostname').textContent = activeTab.hostname || activeTab.origin;
   show($('live-top-bar'));
 
-  const res = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url });
+  const res = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url, tabId: activeTab.tabId });
   hide($('live-loading'));
 
   if (!res || !res.success || !res.cookies.length) {
@@ -1521,7 +1542,7 @@ $('btn-logout').addEventListener('click', async () => {
     return;
   }
 
-  const res = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url });
+  const res = await sendBg({ action: 'getCookiesForUrl', url: activeTab.url, tabId: activeTab.tabId });
   if (!res || !res.success || !res.cookies.length) {
     swalWarn(t('errNoCookiesTitle'), t('logoutNoCookiesDesc'));
     return;
@@ -1660,6 +1681,8 @@ async function refreshBackupStats() {
   $('bstat-snaps').textContent = String(Object.keys((r2 && r2.snapshots) || {}).length);
 
   const noteEl = $('bak-storage-note');
+  const wrapEl = $('bak-storage-wrap');
+  const fillEl = $('bak-storage-fill');
   if (noteEl && chrome.storage.local.getBytesInUse) {
     try {
       const bytes = await chrome.storage.local.getBytesInUse(null);
@@ -1668,8 +1691,14 @@ async function refreshBackupStats() {
       const pct = Math.min(100, Math.round((bytes / quota) * 100));
       noteEl.textContent = pct >= 80 ? t('storageWarnText', mb, pct) : t('storageUsageText', mb, pct);
       noteEl.className = 'storage-quota-note' + (pct >= 80 ? ' warn' : '');
+      if (fillEl) fillEl.style.width = `${Math.max(pct, bytes > 0 ? 2 : 0)}%`;
+      if (wrapEl) {
+        wrapEl.className = 'storage-meter' + (pct >= 80 ? ' warn' : '');
+        show(wrapEl);
+      }
       show(noteEl);
     } catch {
+      if (wrapEl) hide(wrapEl);
       hide(noteEl);
     }
   }
@@ -1690,14 +1719,14 @@ async function buildBackupPayload() {
   }
 
   const snapRes = await chrome.storage.local.get('snapshots');
-  const snapshots = Object.values((snapRes && snapRes.snapshots) || {});
+  const snapshots = Object.values((snapRes && snapRes.snapshots) || {}).map(safeExportSnapshot);
 
   return {
     magic: BAK_MAGIC,
     version: BAK_VERSION,
     exportedAt: new Date().toISOString(),
     encrypted: false,
-    browserCookies: allCookies,
+    browserCookies: allCookies.map(safeExportCookie),
     browserCookieCount: allCookies.length,
     domainCount: Object.keys(byDomain).length,
     snapshots
@@ -1709,7 +1738,19 @@ $('btn-toggle-bak-pw').addEventListener('click', () => {
   const btnEl = $('btn-toggle-bak-pw');
   const isHidden = inp.type === 'password';
   inp.type = isHidden ? 'text' : 'password';
+  btnEl.setAttribute('aria-pressed', String(isHidden));
   setSafeHtml(btnEl, isHidden ? ICONS.eyeOff : ICONS.eye);
+  // Keep both password visibility toggles synchronized
+  const ghInp = $('github-password');
+  const ghBtn = $('github-show-password');
+  if (ghInp && ghBtn) {
+    ghInp.type = inp.type;
+    ghBtn.setAttribute('aria-pressed', String(isHidden));
+    const lbl = ghText(isHidden ? 'hide' : 'show');
+    ghBtn.title = lbl;
+    ghBtn.setAttribute('aria-label', lbl);
+    setSafeHtml(ghBtn, isHidden ? ICONS.eyeOff : ICONS.eye);
+  }
 });
 
 $('btn-do-export-file').addEventListener('click', doExportFile);
@@ -1737,6 +1778,8 @@ async function doExportFile() {
 
   bar.style.width = '55%';
   const passphrase = $('bak-export-password').value;
+  const useSavedPw = !passphrase && !!githubUiState?.hasPassword;
+  const isEncrypted = Boolean(passphrase) || useSavedPw;
 
   let fileContent;
   if (passphrase) {
@@ -1749,6 +1792,15 @@ async function doExportFile() {
       swalError(t('collectErrTitle'), e.message);
       return;
     }
+  } else if (useSavedPw) {
+    payload.encrypted = true;
+    const encRes = await sendBg({ action: 'encryptBackupWithSavedPassword', payload });
+    if (!encRes || !encRes.success || !encRes.envelope) {
+      prog.style.display = 'none';
+      swalError(t('collectErrTitle'), ghText(encRes?.error || 'failed'));
+      return;
+    }
+    fileContent = JSON.stringify(encRes.envelope);
   } else {
     fileContent = JSON.stringify(payload, null, 2);
   }
@@ -1779,7 +1831,7 @@ async function doExportFile() {
   showToast(
     'success',
     t('exportedBakTitle', fname),
-    t('exportedBakDesc', payload.browserCookieCount, payload.snapshots.length, Boolean(passphrase))
+    t('exportedBakDesc', payload.browserCookieCount, payload.snapshots.length, isEncrypted)
   );
 }
 
@@ -1937,7 +1989,8 @@ function showRestoreConfirmModal({ savedAt, hasBrowserCookies, cookieCount, doma
 async function applyBackupPayload(payload, savedAt) {
   const rawSnaps = Array.isArray(payload.snapshots) ? payload.snapshots : [];
   const browserCookies = sanitizeCookiesArray(payload.browserCookies);
-  const newSnaps = rawSnaps.filter(s => s && isValidHttpOrigin(s.origin) && Array.isArray(s.cookies));
+  const newSnaps = rawSnaps.filter(s => s && isValidHttpOrigin(s.origin) && Array.isArray(s.cookies)
+    && typeof s.label === 'string' && s.label.trim() && !['__proto__', 'constructor', 'prototype'].includes(s.label)).map(safeExportSnapshot);
   const domainCount = Number(payload.domainCount) || new Set(browserCookies.map(c => c.domain.replace(/^\./, ''))).size;
   const hasBrowserCookies = browserCookies.length > 0;
   const hasSnapshots = newSnaps.length > 0;
@@ -2009,4 +2062,369 @@ async function applyBackupPayload(payload, savedAt) {
   if (hasSnapshots) {
     setTimeout(() => switchToTab('saved'), 1200);
   }
+}
+
+// GitHub Sync labels stay independent of the existing local-backup dictionary.
+const GITHUB_I18N = {
+  en: {
+    title:'GitHub Backup',
+    optional:'Optional · Encrypted', privacy:'Only AES-256-GCM encrypted backups are sent to your personal Secret Gist.',
+    config:'GitHub sign-in is not configured in this build. Local features remain available.',connect:'Sign in with GitHub',logout:'Disconnect',
+    deviceCode:'Device code',copy:'Copy',verify:'Open GitHub verification',waiting:'Enter this code on GitHub. You can switch tabs—sign-in continues in the background…',
+    password:'Backup encryption password',passwordHint:'At least 8 characters. Never sent to GitHub. Re-enter after restarting the browser.',
+    savePassword:'Save',clearPassword:'Clear',passwordGate:'Save a backup password (at least 8 characters) to unlock GitHub sync.',
+    passwordCleared:'Saved backup password cleared.',
+    show:'Show',hide:'Hide',remember:'Keep for this browser session',unlock:'Save',auto:'Automatic backup',autoHint:'Back up when saved snapshots change',advanced:'Options',passwordOptions:'Change password',manualGist:'Link a different backup',
+    allCookies:'Also include all browser cookies',sensitive:'All browser cookies can contain active login sessions and make the backup much larger.',
+    gistId:'Secret Gist ID',useGist:'Link',gistHint:'Your Cookie Manager backup is found automatically. Use this only to choose another backup.',
+    restoreCookies:'Also restore browser cookies when downloading',restoreHint:'Restoring cookies can replace active logins. Leave off to merge snapshots only.',
+    remoteNewer:'A newer remote backup exists. Download and merge before uploading.',upload:'Back up now',download:'Restore',
+    open:'Open on GitHub',disconnect:'Disconnect Gist',deleteHint:'Disconnecting does not delete your backup on GitHub.',
+    disconnected:'Not connected',connected:'Connected',lastSync:'Last sync',never:'Not yet',working:'Working…',passwordReady:'Encryption password ready for this session.',
+    uploaded:'Encrypted backup uploaded.',unchanged:'No changes to upload.',merged:'Backup merged. Newer local snapshots were kept.',
+    restoreConfirm:'Restore remote browser cookies too? This can replace current logins.',confirm:'Restore cookies',cancel:'Cancel',
+    failed:'The operation could not be completed. Try again.',permission:'Please allow optional data transmission to use GitHub Sync.',
+    GITHUB_CLIENT_NOT_CONFIGURED:'GitHub sign-in is not configured in this build.',GITHUB_NOT_CONNECTED:'Connect GitHub first.',
+    GITHUB_PASSWORD_REQUIRED:'Enter an encryption password with at least 8 characters.',GITHUB_DECRYPT_FAILED:'Wrong password or modified backup. Nothing was imported.',
+    GITHUB_AUTH_EXPIRED:'GitHub authorization expired or was revoked. Sign in again.',GITHUB_NETWORK_ERROR:'Cannot reach GitHub. Check your connection and retry.',
+    GITHUB_ACCESS_DENIED:'GitHub authorization was cancelled.',GITHUB_DEVICE_EXPIRED:'The device code expired. Connect again for a new code.',
+    GITHUB_DEVICE_ERROR:'GitHub could not authorize this device. Check that Device Flow is enabled for the OAuth App.',
+    GITHUB_BUSY:'Another sync operation is running. Please wait.',GITHUB_REMOTE_NEWER:'A newer remote backup exists. Download and merge first.',
+    GITHUB_NO_GIST:'Link an existing Gist or upload your first backup.',GITHUB_INVALID_GIST:'Use the ID of a Secret Gist containing only a Cookie Manager encrypted backup.',
+    GITHUB_NOT_FOUND:'The Gist no longer exists. Upload to create a new backup.',GITHUB_CONSENT_REQUIRED:'Allow optional data transmission to use GitHub Sync.',
+    GITHUB_INVALID_BACKUP:'This is not a valid encrypted Cookie Manager backup.',GITHUB_SESSION_UNAVAILABLE:'Session storage is unavailable. Update your browser.',
+    GITHUB_API_ERROR:'GitHub rejected the request. Check your account access and retry.',GITHUB_CANCELLED:'Operation cancelled.',
+    GITHUB_BACKUP_TOO_LARGE:'The backup is too large. Use snapshots only.',GITHUB_UNSAFE_URL:'The backup points to an untrusted download location.',
+    GITHUB_COMPRESSION_UNAVAILABLE:'This browser cannot decompress the backup. Update your browser.',GITHUB_DISCOVERY_LIMIT:'There are too many Gists to finish searching. Choose a backup under Options.'
+  },
+  vi: {
+    title:'Sao lưu GitHub',
+    optional:'Tùy chọn · Mã hóa',privacy:'Chỉ gửi bản mã hóa AES-256-GCM tới Secret Gist cá nhân của bạn.',
+    config:'Bản này chưa cấu hình đăng nhập GitHub. Các tính năng cục bộ vẫn dùng được.',connect:'Đăng nhập GitHub',logout:'Ngắt kết nối',
+    deviceCode:'Mã thiết bị',copy:'Sao chép',verify:'Mở trang xác nhận GitHub',waiting:'Nhập mã này trên GitHub. Bạn có thể chuyển tab, quá trình đăng nhập vẫn tiếp tục chạy nền…',
+    password:'Mật khẩu mã hóa sao lưu',passwordHint:'Tối thiểu 8 ký tự. Không gửi tới GitHub. Nhập lại khi khởi động trình duyệt.',
+    savePassword:'Lưu',clearPassword:'Xóa',passwordGate:'Hãy nhập và lưu mật khẩu sao lưu (tối thiểu 8 ký tự) để mở khóa đồng bộ GitHub.',
+    passwordCleared:'Đã xóa mật khẩu sao lưu đã lưu.',
+    show:'Hiện',hide:'Ẩn',remember:'Nhớ trong phiên trình duyệt này',unlock:'Lưu',auto:'Tự động sao lưu',autoHint:'Sao lưu khi snapshot đã lưu thay đổi',advanced:'Tùy chọn',passwordOptions:'Nhập lại mật khẩu',manualGist:'Liên kết bản sao lưu khác',
+    allCookies:'Bao gồm toàn bộ cookie trình duyệt',sensitive:'Toàn bộ cookie có thể chứa phiên đăng nhập và làm dung lượng sao lưu tăng đáng kể.',
+    gistId:'ID Secret Gist',useGist:'Liên kết',gistHint:'Tiện ích tự tìm bản sao lưu Cookie Manager. Chỉ dùng mục này để chọn bản sao lưu khác.',
+    restoreCookies:'Khôi phục cả cookie trình duyệt khi tải về',restoreHint:'Khôi phục cookie có thể thay phiên đăng nhập. Bỏ chọn để chỉ gộp snapshot.',
+    remoteNewer:'Có bản từ xa mới hơn. Hãy tải về và gộp trước khi tải lên.',upload:'Sao lưu ngay',download:'Khôi phục',
+    open:'Xem trên GitHub',disconnect:'Ngắt kết nối Gist',deleteHint:'Ngắt kết nối không xóa bản sao lưu trên GitHub.',
+    disconnected:'Chưa kết nối',connected:'Đã kết nối',lastSync:'Đồng bộ gần nhất',never:'Chưa có',working:'Đang xử lý…',passwordReady:'Đã nhận mật khẩu mã hóa cho phiên này.',
+    uploaded:'Đã tải lên bản sao lưu mã hóa.',unchanged:'Không có thay đổi để tải lên.',merged:'Đã gộp bản sao lưu, giữ snapshot cục bộ mới hơn.',
+    restoreConfirm:'Khôi phục cả cookie trình duyệt từ xa? Thao tác này có thể thay các phiên đăng nhập hiện tại.',confirm:'Khôi phục cookie',cancel:'Hủy',
+    failed:'Chưa hoàn thành thao tác. Vui lòng thử lại.',permission:'Cần cho phép truyền dữ liệu tùy chọn để dùng GitHub Sync.',
+    GITHUB_CLIENT_NOT_CONFIGURED:'Bản này chưa cấu hình đăng nhập GitHub.',GITHUB_NOT_CONNECTED:'Hãy kết nối GitHub trước.',
+    GITHUB_PASSWORD_REQUIRED:'Nhập mật khẩu mã hóa tối thiểu 8 ký tự.',GITHUB_DECRYPT_FAILED:'Sai mật khẩu hoặc bản sao lưu đã bị sửa. Chưa nhập dữ liệu.',
+    GITHUB_AUTH_EXPIRED:'Quyền GitHub đã hết hạn hoặc bị thu hồi. Hãy đăng nhập lại.',GITHUB_NETWORK_ERROR:'Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.',
+    GITHUB_ACCESS_DENIED:'Đã hủy xác nhận GitHub.',GITHUB_DEVICE_EXPIRED:'Mã thiết bị đã hết hạn. Kết nối lại để lấy mã mới.',
+    GITHUB_DEVICE_ERROR:'GitHub chưa xác nhận được thiết bị. Kiểm tra OAuth App đã bật Device Flow.',
+    GITHUB_BUSY:'Một thao tác đồng bộ đang chạy. Vui lòng chờ.',GITHUB_REMOTE_NEWER:'Có bản từ xa mới hơn. Hãy tải về và gộp trước.',
+    GITHUB_NO_GIST:'Liên kết Gist đã có hoặc tải lên bản sao lưu đầu tiên.',GITHUB_INVALID_GIST:'Dùng ID Secret Gist chỉ chứa bản sao lưu mã hóa Cookie Manager.',
+    GITHUB_NOT_FOUND:'Gist không còn tồn tại. Tải lên để tạo bản sao lưu mới.',GITHUB_CONSENT_REQUIRED:'Hãy cho phép truyền dữ liệu tùy chọn để dùng GitHub Sync.',
+    GITHUB_INVALID_BACKUP:'Đây không phải bản sao lưu Cookie Manager mã hóa hợp lệ.',GITHUB_SESSION_UNAVAILABLE:'Không có bộ nhớ phiên. Hãy cập nhật trình duyệt.',
+    GITHUB_API_ERROR:'GitHub từ chối yêu cầu. Kiểm tra quyền tài khoản rồi thử lại.',GITHUB_CANCELLED:'Đã hủy thao tác.',
+    GITHUB_BACKUP_TOO_LARGE:'Bản sao lưu quá lớn. Hãy chỉ sao lưu snapshot.',GITHUB_UNSAFE_URL:'Đường dẫn tải bản sao lưu không đáng tin cậy.',
+    GITHUB_COMPRESSION_UNAVAILABLE:'Trình duyệt chưa giải nén được bản sao lưu. Hãy cập nhật trình duyệt.',GITHUB_DISCOVERY_LIMIT:'Tài khoản có quá nhiều Gist để tìm hết. Hãy chọn bản sao lưu trong Tùy chọn.'
+  }
+};
+let githubUiState = null;
+let githubUiBusy = false;
+let githubUiError = '';
+let githubUiGeneration = 0;
+let githubRefreshQueued = false;
+let githubSavedPwLoaded = false;
+
+async function hydrateSavedPassword() {
+  const bakInp = $('bak-export-password');
+  const ghInp = $('github-password');
+  if (!bakInp || !ghInp) return;
+  const active = document.activeElement;
+  if (active === bakInp || active === ghInp) return;
+  if (bakInp.value || ghInp.value) return;
+  let saved = '';
+  try {
+    if (chrome.storage?.session?.get) {
+      const res = await chrome.storage.session.get('githubSyncPassword');
+      if (typeof res?.githubSyncPassword === 'string') saved = res.githubSyncPassword;
+    }
+  } catch {}
+  if (!saved && githubUiState?.hasPassword) {
+    try {
+      const r = await sendBg({ action: 'githubGetPassword' });
+      if (r?.success && typeof r.password === 'string') saved = r.password;
+    } catch {}
+  }
+  if (!saved) return;
+  if (document.activeElement === bakInp || document.activeElement === ghInp) return;
+  if (bakInp.value || ghInp.value) return;
+  bakInp.value = saved;
+  ghInp.value = saved;
+  githubSavedPwLoaded = true;
+}
+function ghText(key) { return GITHUB_I18N[currentLang]?.[key] || GITHUB_I18N.en[key] || GITHUB_I18N[currentLang].failed; }
+function githubTranslate() {
+  document.querySelectorAll('[data-gh-text]').forEach(el=>{el.textContent=ghText(el.dataset.ghText);});
+  const toggle=$('github-show-password');
+  if(toggle){
+    const hidden=$('github-password').type==='password';
+    toggle.title=ghText(hidden?'show':'hide');
+    toggle.setAttribute('aria-label',ghText(hidden?'show':'hide'));
+    setSafeHtml(toggle,hidden?ICONS.eye:ICONS.eyeOff);
+  }
+  if(githubUiState)githubRender(githubUiState);
+}
+function switchBackupMode(mode) {
+  const isGh = mode === 'github';
+  document.querySelectorAll('.sub-tab').forEach(btn => {
+    const active = btn.dataset.bmode === (isGh ? 'github' : 'local');
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  if ($('bpane-local')) $('bpane-local').classList.toggle('active', !isGh);
+  if ($('bpane-github')) $('bpane-github').classList.toggle('active', isGh);
+}
+document.querySelectorAll('.sub-tab').forEach(btn => {
+  btn.addEventListener('click', () => switchBackupMode(btn.dataset.bmode));
+});
+function syncPasswordUiState(hasSaved) {
+  const pillText = t(hasSaved ? 'bakPwSavedPill' : 'bakPwUnsavedPill');
+  const tone = hasSaved ? 'success' : 'neutral';
+  const placeholder = t(hasSaved ? 'bakPwPlaceholderSaved' : 'bakPwPlaceholder');
+
+  for (const id of ['bak-pw-state', 'github-pw-state']) {
+    const el = $(id);
+    if (el) {
+      el.textContent = pillText;
+      el.dataset.tone = tone;
+    }
+  }
+  for (const id of ['bak-export-password', 'github-password']) {
+    const el = $(id);
+    if (el) el.placeholder = placeholder;
+  }
+  const bakHint = $('lbl-bak-pw-hint');
+  if (bakHint) bakHint.textContent = t(hasSaved ? 'bakPwHintSaved' : 'bakPwHintUnsaved');
+  for (const id of ['btn-clear-bak-pw', 'github-clear-password']) {
+    const el = $(id);
+    if (el) el.hidden = !hasSaved;
+  }
+  const gate = $('github-pw-gate');
+  if (gate) gate.hidden = hasSaved;
+}
+
+function mirrorPasswordInput(sourceEl, targetEl) {
+  if (!sourceEl || !targetEl) return;
+  if (targetEl.value !== sourceEl.value) targetEl.value = sourceEl.value;
+}
+
+function githubRender(state) {
+  githubUiState=state;
+  const hasPassword = !!state.hasPassword;
+  syncPasswordUiState(hasPassword);
+  if (hasPassword) {
+    hydrateSavedPassword().catch(() => {});
+  } else if (githubSavedPwLoaded) {
+    githubSavedPwLoaded = false;
+    if ($('github-password')) $('github-password').value = '';
+    if ($('bak-export-password')) $('bak-export-password').value = '';
+  }
+  const tabDot = $('github-tab-dot');
+  if (tabDot) {
+    tabDot.hidden = !state.connected && !state.device;
+    tabDot.classList.toggle('warn', !!state.remoteNewer || !!state.device || (!!state.connected && !hasPassword));
+  }
+  $('github-config-note').hidden=!!state.configured;
+  $('github-status').textContent=state.connected?ghText('connected')+' · @'+state.username:ghText('disconnected');
+  $('github-status').dataset.tone=state.connected?'success':'neutral';
+  $('github-connect').hidden=!!state.connected||!!state.device;
+  $('github-account').hidden=!state.connected;
+  $('github-ready').hidden=false;
+  $('github-connect').disabled=githubUiBusy||!state.configured;
+  $('github-logout').hidden=!state.connected && !state.device;
+  $('github-auto').checked=!!state.autoSync && hasPassword;
+  $('github-auto').disabled=githubUiBusy||!state.connected||!hasPassword;
+  $('github-all-cookies').checked=!!state.includeAllBrowserCookies;
+  $('github-all-cookies').disabled=githubUiBusy;
+  $('github-remote-notice').hidden=!state.remoteNewer;
+  if(document.activeElement!==$('github-gist-id'))$('github-gist-id').value=state.gistId||'';
+  $('github-device').hidden=!state.device;
+  if(state.device)$('github-device-code').value=state.device.userCode;
+  $('github-last-sync').textContent=ghText('lastSync')+': '+(state.lastSyncAt?new Date(state.lastSyncAt).toLocaleString(currentLang==='vi'?'vi-VN':'en-US'):ghText('never'));
+  for(const id of ['github-upload','github-download','github-use-gist'])$(id).disabled=githubUiBusy||!state.connected;
+  $('github-upload').disabled ||= !hasPassword||!!state.remoteNewer;
+  $('github-download').disabled ||= !hasPassword;
+  $('github-upload').hidden=!!state.remoteNewer;
+  $('github-download').classList.toggle('btn-primary',!!state.remoteNewer);
+  $('github-download').classList.toggle('btn-neutral',!state.remoteNewer);
+  $('github-sensitive').hidden=!state.includeAllBrowserCookies;
+  $('github-restore-hint').hidden=!$('github-restore-cookies').checked;
+  $('github-open').disabled=!state.gistId;
+  $('github-set-password').disabled=githubUiBusy;
+  if ($('btn-save-bak-pw')) $('btn-save-bak-pw').disabled=githubUiBusy;
+  if ($('btn-clear-bak-pw')) $('btn-clear-bak-pw').disabled=githubUiBusy;
+  if ($('github-clear-password')) $('github-clear-password').disabled=githubUiBusy;
+  if(githubUiError||state.lastError){$('github-status').textContent=ghText(githubUiError||state.lastError);$('github-status').dataset.tone='error';}
+}
+function githubRequestConsent() {
+  const manifest=chrome.runtime.getManifest();
+  const categories=manifest.browser_specific_settings?.gecko?.data_collection_permissions?.optional;
+  return categories?.length ? chrome.permissions.request({data_collection:categories}) : Promise.resolve(true);
+}
+async function githubRefresh(check=false, clearOkBadge=false) {
+  const generation=githubUiGeneration;
+  const r=await sendBg({action:check?'githubCheckRemote':'githubGetState',clearOkBadge});
+  if(generation!==githubUiGeneration)return;
+  if(r.success&&r.state)githubRender(r.state);
+  else if(!r.success){$('github-status').textContent=ghText(r.error);$('github-status').dataset.tone='error';}
+}
+async function githubRun(action,params={},consent=Promise.resolve(true)) {
+  if(githubUiBusy&&action!=='githubLogout')return;
+  const generation=++githubUiGeneration;
+  githubUiBusy=true;
+  githubUiError='';
+  if(githubUiState)githubRender(githubUiState);
+  $('github-status').textContent=ghText('working');
+  try {
+    if(!await consent)throw new Error('GITHUB_CONSENT_REQUIRED');
+    if(generation!==githubUiGeneration)return;
+    const r=await sendBg({action,...params});
+    if(generation!==githubUiGeneration)return;
+    if(!r.success)throw new Error(r.error);
+    if(r.state)githubRender(r.state);
+    if(action==='githubSetPassword'){
+      const savedPw = typeof params.password === 'string' ? params.password : '';
+      if(savedPw){
+        $('github-password').value=savedPw;
+        if($('bak-export-password'))$('bak-export-password').value=savedPw;
+        githubSavedPwLoaded=true;
+      }
+      swalSuccess(ghText('passwordReady'),'');
+    }
+    if(action==='githubClearPassword'){
+      githubSavedPwLoaded=false;
+      $('github-password').value='';
+      if($('bak-export-password'))$('bak-export-password').value='';
+      swalSuccess(ghText('passwordCleared'),'');
+    }
+    if(action==='githubLogout'){
+      githubSavedPwLoaded=false;
+      $('github-password').value='';
+      if($('bak-export-password'))$('bak-export-password').value='';
+    }
+    if(action==='githubUpload')swalSuccess(ghText(r.skipped?'unchanged':'uploaded'),'');
+    if(action==='githubDownload'){
+      loadSaved();refreshBackupStats();refreshLiveCountBadge();
+      swalSuccess(ghText('merged'),r.failed ? t('restorePartialDesc',r.restored||0,r.failed) : '');
+    }
+  } catch(e) {
+    if(generation!==githubUiGeneration)return;
+    githubUiError=e.message;
+    await githubRefresh();
+    $('github-status').textContent=ghText(e.message);$('github-status').dataset.tone='error';
+  } finally {
+    if(generation===githubUiGeneration){
+      githubUiBusy=false;
+      if(githubUiState)githubRender(githubUiState);
+      if(githubRefreshQueued){githubRefreshQueued=false;githubRefresh(false,true).catch(()=>{});}
+    }
+  }
+}
+async function saveSharedBackupPassword(sourceInputId) {
+  const pw = ($(sourceInputId)?.value || '');
+  if (pw.length < 8) {
+    swalWarn(ghText('GITHUB_PASSWORD_REQUIRED'), '');
+    $(sourceInputId)?.focus();
+    return;
+  }
+  const remember = $('github-remember') ? $('github-remember').checked : true;
+  await githubRun('githubSetPassword', { password: pw, remember });
+}
+
+$('bak-export-password').addEventListener('input', () => mirrorPasswordInput($('bak-export-password'), $('github-password')));
+$('github-password').addEventListener('input', () => mirrorPasswordInput($('github-password'), $('bak-export-password')));
+$('bak-export-password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    saveSharedBackupPassword('bak-export-password');
+  }
+});
+if ($('btn-save-bak-pw')) {
+  $('btn-save-bak-pw').addEventListener('click', () => saveSharedBackupPassword('bak-export-password'));
+}
+if ($('btn-clear-bak-pw')) {
+  $('btn-clear-bak-pw').addEventListener('click', () => githubRun('githubClearPassword'));
+}
+if ($('github-clear-password')) {
+  $('github-clear-password').addEventListener('click', () => githubRun('githubClearPassword'));
+}
+$('github-connect').addEventListener('click',()=>githubRun('githubStartLogin',{},githubRequestConsent()));
+$('github-logout').addEventListener('click',()=>githubRun('githubLogout'));
+$('github-cancel-login').addEventListener('click',()=>githubRun('githubLogout'));
+$('github-password-form').addEventListener('submit',event=>{event.preventDefault();saveSharedBackupPassword('github-password');});
+$('github-show-password').addEventListener('click',()=>{
+  const input=$('github-password');input.type=input.type==='password'?'text':'password';
+  const isText=input.type==='text';
+  $('github-show-password').setAttribute('aria-pressed',String(isText));
+  const showLbl=ghText(isText?'hide':'show');
+  $('github-show-password').title=showLbl;
+  $('github-show-password').setAttribute('aria-label',showLbl);
+  setSafeHtml($('github-show-password'),isText?ICONS.eyeOff:ICONS.eye);
+  const bakInp=$('bak-export-password');
+  const bakBtn=$('btn-toggle-bak-pw');
+  if(bakInp&&bakBtn){
+    bakInp.type=input.type;
+    bakBtn.setAttribute('aria-pressed',String(isText));
+    setSafeHtml(bakBtn,isText?ICONS.eyeOff:ICONS.eye);
+  }
+});
+$('github-auto').addEventListener('change',()=>githubRun('githubConfigure',{settings:{autoSync:$('github-auto').checked}},$('github-auto').checked?githubRequestConsent():Promise.resolve(true)));
+$('github-restore-cookies').addEventListener('change',()=>{$('github-restore-hint').hidden=!$('github-restore-cookies').checked;});
+$('github-all-cookies').addEventListener('change',()=>githubRun('githubConfigure',{settings:{includeAllBrowserCookies:$('github-all-cookies').checked}}));
+$('github-use-gist').addEventListener('click',()=>githubRun('githubConfigure',{settings:{gistId:$('github-gist-id').value.trim()}}));
+$('github-upload').addEventListener('click',()=>githubRun('githubUpload',{},githubRequestConsent()));
+$('github-download').addEventListener('click',()=>{
+  const consent=githubRequestConsent();
+  const restore=$('github-restore-cookies').checked;
+  (async()=>{
+    if(restore&&!(await swalConfirm(ghText('restoreCookies'),ghText('restoreConfirm'),ghText('confirm'),'warn')).isConfirmed)return;
+    await githubRun('githubDownload',{restoreBrowserCookies:restore},consent);
+  })().catch(()=>{});
+});
+$('github-open').addEventListener('click',()=>{if(githubUiState?.gistId)chrome.tabs.create({url:'https://gist.github.com/'+githubUiState.gistId});});
+$('github-verify').addEventListener('click',()=>{if(githubUiState?.device?.verificationUri==='https://github.com/login/device')chrome.tabs.create({url:githubUiState.device.verificationUri});});
+$('github-copy-code').addEventListener('click',()=>navigator.clipboard.writeText($('github-device-code').value).then(()=>swalSuccess(t('copySuccessTitle'),'')).catch(()=>swalError(t('copyErrTitle'),t('copyErrDesc'))));
+if(chrome.storage?.onChanged?.addListener){
+  chrome.storage.onChanged.addListener((changes,area)=>{
+    const authChanged = area==='local' && (changes.githubAuth || changes.githubSync);
+    const deviceChanged = area==='session' && changes.githubDevice;
+    if(!authChanged && !deviceChanged) return;
+    if(githubUiBusy){githubRefreshQueued=true;return;}
+    githubRefresh(false,true).catch(()=>{});
+  });
+}
+window.addEventListener('pagehide',()=>{});
+githubTranslate();
+githubRefresh(true,true).catch(()=>{});
+
+function safeExportCookie(cookie) {
+  const out = {};
+  for (const key of ['name','value','domain','path','secure','httpOnly','sameSite','session','expirationDate','hostOnly','storeId','firstPartyDomain']) {
+    if (['string','boolean','number'].includes(typeof cookie?.[key])) out[key]=cookie[key];
+  }
+  if (typeof cookie?.partitionKey?.topLevelSite === 'string') {
+    out.partitionKey={topLevelSite:cookie.partitionKey.topLevelSite};
+    if (typeof cookie.partitionKey.hasCrossSiteAncestor === 'boolean')out.partitionKey.hasCrossSiteAncestor=cookie.partitionKey.hasCrossSiteAncestor;
+  }
+  return out;
+}
+function safeExportSnapshot(snapshot) {
+  const label=typeof snapshot.label==='string'?snapshot.label:'Imported';
+  const origin=typeof snapshot.origin==='string'?snapshot.origin:'';
+  const cookies=Array.isArray(snapshot.cookies)?snapshot.cookies.map(safeExportCookie):[];
+  const out={key:origin+'::'+label,label,origin,cookies,count:cookies.length};
+  for(const key of ['savedAt','restoredAt','id'])if(typeof snapshot[key]==='string')out[key]=snapshot[key];
+  if(typeof snapshot.imported==='boolean')out.imported=snapshot.imported;
+  return out;
 }

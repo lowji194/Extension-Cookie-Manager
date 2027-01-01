@@ -1,93 +1,103 @@
-# Store Listing & Submission Kit (Chrome / Edge / Firefox)
+# Store Listing & Submission Kit — Cookie Manager v7.7.1
 
-Use this document directly when filling out the developer dashboards on:
-- **Chrome Web Store:** https://chrome.google.com/webstore/devconsole
-- **Microsoft Edge Add-ons (Partner Center):** https://partner.microsoft.com/en-us/dashboard/microsoftedge/overview
-- **Firefox Add-ons (AMO):** https://addons.mozilla.org/developers/
+Local packaging only. Do not submit these packages or publish policy changes until the pending v7.6.0 reviews are complete. No Store dashboard action or git push is part of this implementation.
 
----
+## 1. Core metadata
 
-## 1. Core Metadata
+- Name EN: `Cookie Manager - Local Session & Backup`
+- Name VI: `Cookie Manager - Quản Lý & Sao Lưu Cục Bộ`
+- Version: `7.7.1`
+- Category: Developer Tools / Productivity (Privacy & Security on Firefox as appropriate).
+- Description EN: `Manage cookies locally with optional AES-256-GCM encrypted GitHub Gist backup.`
+- Description VI: `Quản lý cookie cục bộ, tùy chọn sao lưu GitHub Gist mã hóa AES-256-GCM.`
+- Homepage: https://github.com/lowji194/Extension-Cookie-Manager
+- Support: https://github.com/lowji194/Extension-Cookie-Manager/issues
+- Privacy policy: https://github.com/lowji194/Extension-Cookie-Manager/blob/main/PRIVACY.md
 
-- **Extension Name (EN):** `Cookie Manager - Local Session & Backup` (39 chars)
-- **Extension Name (VI):** `Cookie Manager - Quản Lý & Sao Lưu Cục Bộ` (41 chars)
-- **Version:** `7.6.0`
-- **Category:** Developer Tools (or Productivity / Privacy & Security on Firefox)
-- **Short Description (EN, 118 chars):**
-  `Save, switch, inspect, import/export, and back up site cookies locally with AES-256-GCM encryption. 100% offline, no cloud.`
-- **Short Description (VI, 113 chars):**
-  `Lưu, xem, chuyển đổi, nhập/xuất và sao lưu cookie cục bộ theo từng trang với mã hoá AES-256-GCM. 100% ngoại tuyến.`
-- **Homepage URL:** `https://github.com/lowji194/Extension-Cookie-Manager`
-- **Support URL:** `https://github.com/lowji194/Extension-Cookie-Manager/issues`
-- **Privacy Policy URL (publish `PRIVACY.md` publicly via GitHub / GitHub Pages):**
-  `https://github.com/lowji194/Extension-Cookie-Manager/blob/main/PRIVACY.md`
-  *(Recommend verifying the exact default branch name before submitting!)*
+Verify the published policy URL and its content before submitting v7.7.1. The local policy has been updated; this task does not publish it.
 
----
+## 2. Single purpose
 
-## 2. Single Purpose Description (Chrome Web Store / Edge)
+Manage, inspect, save and restore browser cookies and sessions locally, with optional encrypted backup to the user's own GitHub Secret Gist. Local features remain usable without a GitHub account.
 
-> Manage, switch, inspect, and locally back up browser cookies and sessions with optional on-device AES-256-GCM encryption, without transmitting any data off the user's device.
+## 3. Permission justifications
 
----
+- `cookies`: Read, inspect, copy, save, restore and delete website cookies, including partitioned cookies. Full-browser backup occurs only when selected.
+- `storage`: Keep snapshots, preferences and sync metadata locally; keep GitHub credentials separately. A remembered encryption password uses session storage only.
+- `activeTab`: Identify the website selected when the user opens the popup.
+- `<all_urls>`: The browser cookie API requires matching host access for arbitrary websites. Also covers explicitly selected GitHub OAuth/API/raw-content backup requests.
+- No `alarms` permission, no remotely hosted JavaScript, no runtime third-party JS dependency, no analytics or advertising services.
 
-## 3. Permission Justifications
+## 4. Privacy Practices for Chrome Web Store / Edge
 
-- **`cookies`:** Required to read, save, restore, copy, and delete website cookies directly upon user action inside the extension popup.
-- **`storage`:** Required to store user-created cookie snapshots, active session indicators, filter state, and UI language preference (EN/VI) locally in `chrome.storage.local`.
-- **`activeTab`:** Required to identify the currently open tab's URL/hostname when the user opens the popup so the extension can display and manage cookies for that site.
-- **`host_permissions` (`<all_urls>`):** Required because browser `cookies` API calls require matching host permissions to inspect, save, restore, or export/import cookies across whichever websites the user visits, including full-browser local backup and restore. All access happens locally on user action—no background scraping and no network requests are performed.
+For v7.7.1, do **not** declare that no user data is ever transmitted. Describe optional direct GitHub transmission and link the updated policy. Check the exact current dashboard wording when submitting.
 
----
+- Authentication information: cookies/session credentials may be present in encrypted backups; the GitHub OAuth token authenticates directly to GitHub, is stored separately and is never exported as backup content.
+- Web/website activity and identifying information: snapshots can contain site domains, activity/session identifiers and personal identifiers. These are local by default, and backup contents are encrypted before optional transmission.
+- GitHub receives request/connection metadata, account identity and OAuth requests. It stores only ciphertext for the cookie backup feature. Secret Gists are unlisted, not private.
+- Automatic sync defaults OFF. Including all browser cookies defaults OFF. Manual upload requires explicit action and a separate encryption password. User consent and the selected single purpose control the optional transfer.
+- No sale, advertising, creditworthiness use, unrelated transfer or developer-hosted backend. Data use follows the Chrome Web Store User Data Policy and Limited Use requirements. Do not make unsupported promises that GitHub collects no connection metadata.
+- Disconnecting/signing out does not delete the Gist or revisions. Users delete remote backups through GitHub; local exports remain on their computer.
 
-## 4. Privacy Practices & Data Disclosure
+## 5. Firefox consent declaration
 
-- **Does the extension collect or transmit user data to external servers?** **No.**
-- **Data processed locally on-device:** Authentication/session cookies and current tab URL (only when invoked by the user).
-- **Sold to third parties / used for ads / creditworthiness?** **No.**
-- **Remote code execution?** **No.** (100% self-contained JS/CSS/HTML using native Web Crypto API — zero external dependencies.)
-- **Limited Use certification:** Check **YES** (data is used strictly to deliver the single purpose described above).
-- **Firefox `data_collection_permissions`:** Declared in Firefox manifest as `"required": ["none"]` because zero data leaves the browser.
+The Firefox package uses `browser_specific_settings.gecko.data_collection_permissions` with:
 
----
+```json
+{
+  "required": ["none"],
+  "optional": ["authenticationInfo", "browsingActivity", "websiteActivity", "personallyIdentifyingInfo"]
+}
+```
 
-## 5. Long Description (EN)
+This replaces the old **none-only** declaration. Mozilla's current schema requires `required: ["none"]` when all transmission is optional, together with `optional`; removing `required` is not the documented optional-only configuration. The popup requests optional consent from a user action, and GitHub network activity is gated by consent. Local features need no optional consent. Desktop Firefox minimum remains 140, which supports the built-in consent experience.
 
-Cookie Manager - Local Session & Backup is a lightweight, 100% offline browser extension for inspecting, saving, switching, and backing up website cookies directly on your device.
+Source: https://extensionworkshop.com/documentation/develop/firefox-builtin-data-consent/ (checked December 31, 2026).
 
-### Key Features
-- **Saved Session Snapshots:** Save the current website's cookies as named snapshots, group them by domain, filter by the active site, switch accounts in one click, or export/import individual `.json` files.
-- **Live Cookie Inspector:** Search cookies by name, value, or domain; inspect `Secure`, `HttpOnly`, `Session`, and `Partitioned` flags; expand long values; copy single cookies or the entire `Cookie` header (`name=value; ...`); delete specific cookies; or sign out in one click.
-- **Encrypted Local Backups (.bak):** Export all browser cookies and saved snapshots into a single local file. Optionally protect it with **AES-256-GCM** encryption powered by the browser's native Web Crypto API (**PBKDF2-SHA256**, 310,000 iterations).
-- **100% Offline & Private:** Zero cloud servers, zero analytics, zero remote scripts, and zero third-party JS dependencies.
-- **Bilingual UI (EN / VI):** Automatically follows your browser language on first launch, with an instant EN/VI switch in the header.
-- **Local Storage Monitor:** Displays how much local extension storage is used and warns before reaching browser quota limits.
+## 6. Long description EN
 
-### Security Note
-Never share exported cookie files or decrypted backups with untrusted parties, as cookies can contain active login sessions.
+Cookie Manager is local-first with optional AES-256-GCM encrypted GitHub Gist backup.
 
----
+- Save named cookie snapshots per site and switch sessions.
+- Inspect, search, copy and delete cookies, including partitioned cookies and cookies on different paths.
+- Import/export snapshot JSON and full browser `.bak` files. Optional local `.bak` encryption uses PBKDF2-SHA256 with 310,000 iterations and AES-256-GCM.
+- Optionally sign in to GitHub using Device Flow and back up saved snapshots to a personal Secret Gist. Remote backups always require on-device encryption. Including all browser cookies is a separate choice.
+- Enable event-driven automatic sync after snapshot changes, or manually upload/download and merge. Browser suspension, missing passwords and network conditions can defer automatic work until the extension runs again. No always-running scheduled backup guarantee.
+- English and Vietnamese interface. No developer server, analytics, remote scripts or third-party runtime JS dependencies.
 
-## 6. Long Description (VI)
+Exported cookies can grant account access. Protect files and passwords. A Secret Gist is unlisted; its URL is not an encryption key. GitHub sign-in and local features work independently.
 
-Cookie Manager - Quản Lý & Sao Lưu Cục Bộ là tiện ích trình duyệt gọn nhẹ, hoạt động 100% ngoại tuyến giúp bạn xem, lưu, chuyển đổi và sao lưu cookie ngay trên thiết bị.
+## 7. Mô tả tiếng Việt
 
-### Tính năng nổi bật
-- **Snapshot phiên cookie:** Lưu cookie của trang đang mở theo tên, nhóm theo tên miền, lọc theo trang hiện tại, chuyển đổi tài khoản nhanh chỉ với 1 lần nhấn hoặc nhập/xuất file `.json`.
-- **Xem cookie thời gian thực:** Tìm kiếm nhanh theo tên, giá trị hoặc domain; hiển thị cờ `Secure`, `HttpOnly`, `Session`, `Partitioned`; mở rộng giá trị dài; sao chép từng cookie hoặc toàn bộ chuỗi `Cookie` header (`name=value; ...`); xoá chính xác từng cookie hoặc đăng xuất nhanh.
-- **Sao lưu mã hoá cục bộ (.bak):** Xuất toàn bộ cookie trình duyệt và snapshot ra một file duy nhất, tuỳ chọn bảo vệ bằng chuẩn **AES-256-GCM** dùng Web Crypto API gốc của trình duyệt (**PBKDF2-SHA256**, 310.000 vòng lặp).
-- **100% ngoại tuyến & riêng tư:** Không máy chủ ngoài, không theo dõi, không chạy mã từ xa và không kèm thư viện JS bên thứ ba.
-- **Giao diện song ngữ (EN / VI):** Tự nhận diện ngôn ngữ trình duyệt lần đầu mở và cho phép chuyển đổi nhanh ngay trên thanh tiêu đề.
-- **Theo dõi dung lượng cục bộ:** Hiển thị dung lượng lưu trữ đã dùng và cảnh báo khi gần đạt giới hạn của trình duyệt.
+Cookie Manager ưu tiên lưu cục bộ, tùy chọn sao lưu GitHub Gist mã hóa AES-256-GCM.
 
----
+- Lưu snapshot theo website, chuyển phiên đăng nhập, tìm kiếm và sao chép cookie.
+- Đọc cả cookie thường và cookie phân vùng, giữ cookie trùng tên ở đường dẫn khác nhau.
+- Nhập/xuất JSON và sao lưu `.bak`; mã hóa file cục bộ là tùy chọn.
+- Đăng nhập GitHub bằng Device Flow; dữ liệu sao lưu từ xa bắt buộc mã hóa tại máy bằng mật khẩu riêng. Mặc định chỉ có snapshot, toàn bộ cookie là tùy chọn riêng.
+- Tự đồng bộ theo sự kiện khi bạn bật, hoặc tải lên/tải về và gộp thủ công. Trình duyệt ngủ hoặc thiếu mật khẩu có thể làm hoãn đến lần tiện ích hoạt động tiếp theo.
+- Giao diện EN/VI, không máy chủ nhà phát triển, không theo dõi hoặc quảng cáo.
 
-## 7. Build Packages & Visual Assets
+## 8. Reviewer Notes
 
-- Chrome & Edge package: `dist/cookie-manager-chrome-edge-v7.6.0.zip`
-- Firefox AMO package: `dist/cookie-manager-firefox-v7.6.0.zip`
-- Store screenshots (1280×800, 24-bit PNG, no alpha): `store-assets/screenshots/screenshot-1..5-*.png`
-- Small Promo Tile (440×280, Chrome & Edge): `store-assets/promo-small-440x280.png`
-- Marquee Promo Tile (1400×560, Chrome & Edge): `store-assets/promo-marquee-1400x560.png`
-- Edge Store Logo (300×300 PNG): `store-assets/edge-logo-300x300.png`
-- Firefox/Chrome Icon (128×128 PNG, 96×96 artwork + 16px transparent margin): `icons/logo-128.png`
+1. The GitHub feature is opt-in and local management remains functional without it. Auto sync and full-browser inclusion default OFF.
+2. OAuth uses GitHub Device Flow with only `gist` scope. There is no `client_secret` in the extension. `GITHUB_OAUTH_CLIENT_ID` is preconfigured for the separate Cookie Manager OAuth App, with Device Flow enabled. End users only sign in; no client ID, client secret or API key entry is needed.
+3. A backup password of at least 8 characters is mandatory before Gist upload. Native Web Crypto uses PBKDF2-SHA256 (310,000 iterations) and AES-256-GCM with random 16-byte salt and 12-byte IV. Native gzip compression is used when available.
+4. A Secret Gist contains one ciphertext file, `cookie-manager-backup.enc.json`, with the `CMGIST1` envelope. There is no companion plaintext cookie file. GitHub tokens/passwords are not backup content.
+5. Large/truncated downloads use approved `gist.githubusercontent.com` raw endpoints. Device OAuth uses `github.com`; authenticated APIs use `api.github.com`.
+6. Sync defaults to snapshots. Conflict checks precede writes; explicit download merges retain newer local snapshots. The extension uses no new alarm/scheduler permission.
+7. For review, first verify local behavior without OAuth. For live sync, use the preconfigured app and sign in with a reviewer-owned GitHub account with synthetic cookies. The extension automatically finds its own encrypted backup by filename. Do not supply real user session cookies in review notes.
+
+## 9. Release checklist (manual after v7.6.0 approval)
+
+1. The separate Cookie Manager OAuth App is already registered and Device Flow is enabled. Public Client ID is baked into the source; users do not create apps or enter keys. App settings: https://github.com/settings/applications/4164176 . The callback points to the project repository and is unused by Device Flow.
+2. Live `POST /login/device/code` returned HTTP 200 for the new app. Account authorization, token exchange and actual Gist upload/download remain user opt-in and were not performed on real cookie data.
+3. Rebuild with `python scripts/package.py` after any future source/configuration change. Test sign-in/upload/download with synthetic cookies before Store submission.
+4. After v7.6.0 is approved, publish the updated `PRIVACY.md`; verify the public policy URL.
+5. Update CWS/Edge privacy disclosures and AMO optional consent metadata, then submit the configured v7.7.1 ZIPs. Keep v7.6.0 queued packages unchanged.
+
+GitHub Backup follows the OpenKey workflow: cached Gist first, then an account-wide paginated search for the application-specific filename, then PATCH an existing backup or POST a new Secret Gist if none exists. Cookie Manager uses `cookie-manager-backup.enc.json` / `CMGIST1`; it never selects or modifies OpenKey's `openkey-studio-sync.json`. OAuth Client ID and Gist ID are separate concepts; Gist separation is enforced by filename/schema, not by OAuth App ID.
+
+The compact interface presents one sign-in action before connection, one encryption-password step, then two primary actions (Back up now / Restore) and an auto-backup switch. Full-browser cookies, password re-entry, alternate backup linking, viewing the Gist and disconnection are collapsed under Options.
+
+Dashboards for the later manual step: https://chrome.google.com/webstore/devconsole · https://partner.microsoft.com/en-us/dashboard/microsoftedge/overview · https://addons.mozilla.org/developers/

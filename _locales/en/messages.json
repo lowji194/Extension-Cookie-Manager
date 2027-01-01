@@ -4,7 +4,7 @@
     "description": "Extension display name on Chrome Web Store, Edge Add-ons, and Firefox AMO"
   },
   "extDesc": {
-    "message": "Save, switch, inspect, import/export, and back up site cookies locally with AES-256-GCM encryption. 100% offline, no cloud.",
+    "message": "Manage cookies locally with optional AES-256-GCM encrypted GitHub Gist backup.",
     "description": "Short extension description for browser stores (max 132 chars)"
   }
 }

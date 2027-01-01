@@ -1,6 +1,6 @@
 # Privacy Policy — Cookie Manager
 
-Last updated: December 31, 2026 · Version 7.7.0
+Last updated: December 31, 2026 · Version 7.7.1
 
 Cookie Manager is **local-first with optional AES-256-GCM encrypted GitHub Gist backup**. The developer operates no server for this extension. There are no analytics, advertising, trackers, remote scripts, or sales of user data.
 
@@ -41,7 +41,7 @@ Repository: https://github.com/lowji194/Extension-Cookie-Manager
 
 # Chính sách bảo mật — Cookie Manager
 
-Cập nhật: 31/12/2026 · Phiên bản 7.7.0
+Cập nhật: 31/12/2026 · Phiên bản 7.7.1
 
 Cookie Manager **ưu tiên cục bộ, tùy chọn sao lưu GitHub Gist mã hóa AES-256-GCM**. Nhà phát triển không vận hành máy chủ cho tiện ích, không theo dõi, quảng cáo hoặc bán dữ liệu.
 

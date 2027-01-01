@@ -1,3 +1,5 @@
+> v7.7.1: Optional GitHub Gist sync is OFF by default and always encrypts remote backups with AES-256-GCM. GitHub sign-in is preconfigured using a dedicated Cookie Manager OAuth App. No app/key setup is needed; the encrypted backup is found automatically. See [PRIVACY.md](PRIVACY.md) and [STORE_LISTING.md](STORE_LISTING.md) for consent, setup and release steps. Local cookie collection includes partitioned cookies.
+
 # Cookie Manager
 
 <p align="center"><img src="icons/logo-128.png" alt="Cookie Manager icon" width="96"></p>
@@ -48,7 +50,7 @@ Use a strong, unique passphrase for encrypted backups. Keep backup files private
 | activeTab | Identify the active browser tab |
 | Host access | Permit cookie management for supported websites |
 
-The project is designed for local use without a remote service. Local storage is not a substitute for an audited secrets vault; extensions and malware with sufficient access may still pose a risk.
+The project is local-first, with optional encrypted backup sent directly to the user's GitHub Secret Gist and no developer-hosted backend. Local storage is not a substitute for an audited secrets vault; extensions and malware with sufficient access may still pose a risk.
 
 ## Source layout
 
@@ -58,7 +60,7 @@ The project is designed for local use without a remote service. Local storage is
 | background.js | Extension service worker |
 | popup.html / popup.js | Popup and interaction logic |
 | _locales/ | English and Vietnamese messages |
-| assets/ | Local styles and bundled dependencies |
+| assets/ | Local styles and bundled assets |
 | icons/ | Extension icon assets |
 
 ## Development and support
