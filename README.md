@@ -1,134 +1,53 @@
-> v7.7.1: Optional GitHub Gist sync is OFF by default and always encrypts remote backups with AES-256-GCM. GitHub sign-in is preconfigured using a dedicated Cookie Manager OAuth App. No app/key setup is needed; the encrypted backup is found automatically. See [PRIVACY.md](PRIVACY.md) and [STORE_LISTING.md](STORE_LISTING.md) for consent, setup and release steps. Local cookie collection includes partitioned cookies.
-
 # Cookie Manager
 
 <p align="center"><img src="icons/logo-128.png" alt="Cookie Manager icon" width="96"></p>
 
-[![Manifest](https://img.shields.io/badge/Manifest-V3-blue)](manifest.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+<p align="center">
+  <strong>A clean, privacy-first browser extension to view, save, back up, and restore website cookies in seconds.</strong>
+</p>
 
-A local-first Chromium extension for inspecting and managing cookies on sites you control or are authorized to test. It includes a bilingual interface, local snapshots and password-protected backups.
+<p align="center">
+  <a href="https://github.com/lowji194/Extension-Cookie-Manager/releases/latest"><img src="https://img.shields.io/github/v/release/lowji194/Extension-Cookie-Manager?label=Release&style=flat-square" alt="Latest Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT"></a>
+  <a href="README-VI.md"><img src="https://img.shields.io/badge/Language-EN%20%7C%20VI-6366f1?style=flat-square" alt="EN | VI"></a>
+</p>
 
-[Tiếng Việt](README-VI.md) · [Issues](https://github.com/lowji194/Extension-Cookie-Manager/issues)
+<p align="center">
+  <b>English</b> | <a href="README-VI.md">Tiếng Việt</a> · <a href="https://github.com/lowji194/Extension-Cookie-Manager/issues">Report an Issue</a>
+</p>
 
 ![Cookie Manager interface with demo data](docs/screenshots/cover.png)
 
-[Saved snapshots](docs/screenshots/saved.png) · [Current site](docs/screenshots/live.png) · [Local backup](docs/screenshots/backup.png)
+<p align="center">
+  <a href="docs/screenshots/saved.png">Saved snapshots</a> ·
+  <a href="docs/screenshots/live.png">Current site</a> ·
+  <a href="docs/screenshots/backup.png">Backup &amp; restore</a>
+</p>
 
-## Features
+## Key Features
 
-| Workspace | Capabilities |
-| --- | --- |
-| Live cookies | Inspect cookie attributes, search entries, edit and delete cookies |
-| Saved snapshots | Organize local snapshots for authorized testing and recovery |
-| Backups | Password-protected AES-256 encrypted backup files |
-| Localization | English by default, with a Vietnamese language switch |
-| Appearance | Compact light interface and local assets |
+- **Manage live site cookies:** View, search, edit, and remove cookies for the website you are currently visiting — complete with clear status indicators and quick header copying when needed.
+- **Saved snapshots:** Save named cookie snapshots organized by website so you can switch or recover sessions easily on sites you own or are authorized to test.
+- **Password-protected backups:** Export and restore encrypted backup files secured with a passphrase you choose.
+- **Optional private GitHub sync:** Off by default. When enabled, encrypted backups sync straight to your own private GitHub backup space — never sent to any third-party server.
+- **Bilingual, clean interface:** Compact light design available in **English** and **Vietnamese**.
 
-## Installation
+## Download & Install
 
-1. Clone the repository or download the source ZIP.
-2. Open chrome://extensions in a Chromium browser (or edge://extensions in Edge).
-3. Enable Developer mode and select Load unpacked.
-4. Select the folder containing manifest.json.
-5. Pin Cookie Manager to the toolbar if desired.
+1. Download **`CookieManager-Community-source.zip`** from **[GitHub Releases](https://github.com/lowji194/Extension-Cookie-Manager/releases/latest)** and extract it to a permanent folder.
+2. Open `chrome://extensions` (or `edge://extensions` in Edge, or Brave Extensions).
+3. Turn on **Developer mode** and click **Load unpacked**.
+4. Select the extracted extension folder, then pin **Cookie Manager** to your toolbar for quick access.
 
-A packaged archive, [cookie-manager-autosave.zip](cookie-manager-autosave.zip), is also included. Extract it before using Load unpacked.
+## Privacy & Safety Tips
 
-## Usage
-
-Open the extension on a site you own or have permission to test. Use the live view to inspect the site's cookies and the saved view to manage local snapshots. Review the domain and cookie scope before making changes; removing a session cookie may sign you out.
-
-Use a strong, unique passphrase for encrypted backups. Keep backup files private and do not share active browser session material with anyone. Test recovery on a disposable browser profile before relying on a backup.
-
-## Privacy and permissions
-
-| Permission | Purpose |
-| --- | --- |
-| cookies | Inspect and manage cookie entries |
-| storage | Store local preferences and snapshots |
-| activeTab | Identify the active browser tab |
-| Host access | Permit cookie management for supported websites |
-
-The project is local-first, with optional encrypted backup sent directly to the user's GitHub Secret Gist and no developer-hosted backend. Local storage is not a substitute for an audited secrets vault; extensions and malware with sufficient access may still pose a risk.
-
-## Source layout
-
-| Path | Purpose |
-| --- | --- |
-| manifest.json | Manifest V3 configuration |
-| background.js | Extension service worker |
-| popup.html / popup.js | Popup and interaction logic |
-| _locales/ | English and Vietnamese messages |
-| assets/ | Local styles and bundled assets |
-| icons/ | Extension icon assets |
-
-## Development and support
-
-Load the unpacked source, inspect the service worker from the extensions page and reload after changing code. Verify the popup and language switch using a disposable profile and non-sensitive test cookies.
-
-If reporting a bug, provide the browser version, extension version, steps to reproduce and redacted error messages. Never attach actual cookie values, session tokens or unredacted backups.
-
-## Limitations
-
-Cookie access depends on the browser's permission model, cookie partitioning and website behavior. Restoring cookies cannot guarantee that an expired or revoked session will work.
-
-## Detailed feature reference
-
-### Live cookie view
-
-The live list displays cookie attributes including Secure, HttpOnly and SameSite. Search by name, value or domain; edit or remove individual entries where browser permissions allow. Clearing session cookies can sign you out. The original interface also provides a header-copy control for authorized debugging; copied cookie values can grant account access and must be treated as credentials.
-
-### Saved snapshots and encrypted backups
-
-Snapshots are organized by website and can be named or updated. The backup workspace supports password-protected AES-256 backup files, restoring selected local data and reviewing the backup summary before restoration. Test recovery with synthetic cookies in a separate browser profile. Keep the passphrase and backup private.
-
-### Language and appearance
-
-The English/Vietnamese switch updates labels, notifications and supporting text. English is the initial language; existing user preferences are respected. The compact light popup is designed around the original 430px layout.
-
-## Full package layout
-
-```text
-Extension-Cookie-Manager/
-├── _locales/
-│   ├── en/messages.json
-│   └── vi/messages.json
-├── assets/                  # Local styles and bundled libraries
-├── icons/
-│   ├── logo-16.png
-│   ├── logo-32.png
-│   ├── logo-48.png
-│   └── logo-128.png
-├── background.js            # Service worker
-├── manifest.json            # Manifest V3 permissions
-├── popup.html               # Popup markup
-├── popup.js                 # UI, snapshot and backup logic
-├── cookie-manager-autosave.zip
-└── screenshot-1280x800.png
-```
-
-## Installation alternatives
-
-### Source checkout
-
-```bash
-git clone https://github.com/lowji194/Extension-Cookie-Manager.git
-```
-
-In Chrome, Edge or Brave, enable Developer mode on the extension management page and select the checkout root containing manifest.json. Pin the toolbar icon.
-
-### Packaged version
-
-Download the included archive, extract it to a permanent directory and select the extracted manifest directory using Load unpacked. A packaged ZIP is not proof of Chrome Web Store approval. Check its version and contents before installation.
+- Your cookies and snapshots stay on your device unless you explicitly turn on optional encrypted sync.
+- Always use a strong, unique passphrase for backup files and never share active cookie exports or session data with others.
+- Deleting session cookies on a website may sign you out. Restoring an expired or revoked session cannot guarantee sign-in will stay active.
 
 ## License
 
 [MIT](LICENSE). Maintained by [lowji194](https://github.com/lowji194).
-
-## Support the project
-
-If this project is useful, consider starring the repository, reporting issues or supporting ongoing development.
 
 ---
 
